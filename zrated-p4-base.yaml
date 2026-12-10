@@ -475,6 +475,7 @@ script:
           lv_obj_t *t[] = {id(tab_home), id(tab_media), id(tab_printer), id(tab_markets), id(tab_settings)};
           for (int i = 0; i < 5; i++) {
             if (i == idx) lv_obj_add_state(t[i], LV_STATE_CHECKED); else lv_obj_remove_state(t[i], LV_STATE_CHECKED);
+            lv_obj_set_style_text_color(lv_obj_get_child(t[i], 0), lv_color_hex(i == idx ? ${c_gold} : 0xAAAAAA), 0);
           }
   - id: open_light_popup
     mode: single
@@ -1086,6 +1087,7 @@ lvgl:
                 pressed:
                   bg_opa: 10%
                 checked:
+                  bg_opa: 0%
                   text_color: ${c_text}
                   border_opa: 100%
                 on_click:
@@ -1115,6 +1117,7 @@ lvgl:
                 pressed:
                   bg_opa: 10%
                 checked:
+                  bg_opa: 0%
                   text_color: ${c_text}
                   border_opa: 100%
                 on_click:
@@ -1144,6 +1147,7 @@ lvgl:
                 pressed:
                   bg_opa: 10%
                 checked:
+                  bg_opa: 0%
                   text_color: ${c_text}
                   border_opa: 100%
                 on_click:
@@ -1173,6 +1177,7 @@ lvgl:
                 pressed:
                   bg_opa: 10%
                 checked:
+                  bg_opa: 0%
                   text_color: ${c_text}
                   border_opa: 100%
                 on_click:
@@ -1202,6 +1207,7 @@ lvgl:
                 pressed:
                   bg_opa: 10%
                 checked:
+                  bg_opa: 0%
                   text_color: ${c_text}
                   border_opa: 100%
                 on_click:
@@ -1281,8 +1287,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - lvgl.widget.hide: ov_light
                       widgets:
@@ -1335,8 +1345,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - homeassistant.action:
                             action: light.turn_off
@@ -1389,8 +1403,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - lvgl.widget.hide: ov_fan
                       widgets:
@@ -1445,8 +1463,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - homeassistant.action:
                             action: fan.set_percentage
@@ -1472,8 +1494,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - homeassistant.action:
                             action: fan.set_percentage
@@ -1499,8 +1525,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - homeassistant.action:
                             action: fan.set_percentage
@@ -1526,8 +1556,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - homeassistant.action:
                             action: fan.set_percentage
@@ -1582,8 +1616,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - lvgl.widget.hide: ov_shade
                       widgets:
@@ -1602,8 +1640,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       layout:
                         type: flex
                         flex_flow: COLUMN
@@ -1635,8 +1677,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       layout:
                         type: flex
                         flex_flow: COLUMN
@@ -1668,8 +1714,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       layout:
                         type: flex
                         flex_flow: COLUMN
@@ -1752,8 +1802,12 @@ lvgl:
                         bg_color: '0x4A4A4A'
                         bg_opa: COVER
                       checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
                         border_color: ${c_gold}
                         border_width: 2
+                        text_color: ${c_text}
                       on_click:
                         - lvgl.widget.hide: ov_alert
                       widgets:
@@ -2175,8 +2229,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - lambda: float t = id(th_target); if (std::isnan(t)) return; t += ${climate_step}; if (t > ${climate_max}) t = ${climate_max}; if (t < ${climate_min}) t = ${climate_min}; id(th_target) = t;
                     - script.execute: th_show
@@ -2211,8 +2269,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - lambda: float t = id(th_target); if (std::isnan(t)) return; t += -${climate_step}; if (t > ${climate_max}) t = ${climate_max}; if (t < ${climate_min}) t = ${climate_min}; id(th_target) = t;
                     - script.execute: th_show
@@ -2234,8 +2296,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: climate.set_hvac_mode
@@ -2259,8 +2325,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: climate.set_hvac_mode
@@ -2284,8 +2354,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: climate.set_hvac_mode
@@ -2308,8 +2382,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   layout:
                     type: flex
                     flex_flow: COLUMN
@@ -2370,6 +2448,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -2384,6 +2463,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_kitchen).state) ? 0 : (int) roundf(id(br_grp_kitchen).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_kitchen_ico
                         text: 󰊐
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -2525,6 +2605,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -2539,6 +2620,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_living).state) ? 0 : (int) roundf(id(br_grp_living).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_living_ico
                         text: 󰒹
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -2686,6 +2768,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -2700,6 +2783,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_dining).state) ? 0 : (int) roundf(id(br_grp_dining).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_dining_ico
                         text: 󰩰
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -2847,6 +2931,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -2861,6 +2946,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_office).state) ? 0 : (int) roundf(id(br_grp_office).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_office_ico
                         text: 󰽈
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -3008,6 +3094,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -3022,6 +3109,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_bedroom).state) ? 0 : (int) roundf(id(br_grp_bedroom).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_bedroom_ico
                         text: 󰋣
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -3169,6 +3257,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -3183,6 +3272,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_bathroom).state) ? 0 : (int) roundf(id(br_grp_bathroom).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_bathroom_ico
                         text: 󱠙
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -3318,6 +3408,7 @@ lvgl:
                     flex_align_track: CENTER
                     pad_column: 8
                   checked:
+                    bg_opa: 0%
                     border_opa: 100%
                   on_short_click:
                     - homeassistant.action:
@@ -3332,6 +3423,7 @@ lvgl:
                         pct: !lambda 'return std::isnan(id(br_grp_other).state) ? 0 : (int) roundf(id(br_grp_other).state / 2.55f);'
                   widgets:
                     - label:
+                        id: grp_other_ico
                         text: 󰮍
                         text_font: mdi_26
                         text_color: ${c_dim}
@@ -3498,8 +3590,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_previous_track
@@ -3521,8 +3617,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_play_pause
@@ -3545,8 +3645,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_next_track
@@ -3568,8 +3672,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: ${script_volume_down}
@@ -3612,8 +3720,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: ${script_volume_up}
@@ -3641,8 +3753,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3666,8 +3782,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3691,8 +3811,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3715,8 +3839,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: ${script_group_all}
@@ -3793,8 +3921,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_previous_track
@@ -3816,8 +3948,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_play_pause
@@ -3840,8 +3976,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_next_track
@@ -3863,8 +4003,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: ${script_group_all}
@@ -3893,8 +4037,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3918,8 +4066,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3943,8 +4095,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3968,8 +4124,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -3993,8 +4153,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -4018,8 +4182,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -4043,8 +4211,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.select_source
@@ -4076,8 +4248,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4113,8 +4289,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4160,8 +4340,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4192,8 +4376,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4229,8 +4417,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4276,8 +4468,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4308,8 +4504,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4345,8 +4545,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4392,8 +4596,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4424,8 +4632,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4461,8 +4673,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4508,8 +4724,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4540,8 +4760,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4577,8 +4801,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4624,8 +4852,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4656,8 +4888,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4693,8 +4929,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4740,8 +4980,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4772,8 +5016,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - if:
                         condition:
@@ -4809,8 +5057,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -4856,8 +5108,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.volume_set
@@ -5259,8 +5515,12 @@ lvgl:
               bg_color: '0x4A4A4A'
               bg_opa: COVER
             checked:
+              bg_color: ${c_btn_top}
+              bg_grad_color: ${c_btn_bot}
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
+              text_color: ${c_text}
             layout:
               type: flex
               flex_flow: ROW
@@ -5964,8 +6224,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.decrement:
                         id: n_bright
@@ -6000,8 +6264,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.increment:
                         id: n_bright
@@ -6028,8 +6296,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.decrement:
                         id: n_dimlvl
@@ -6064,8 +6336,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.increment:
                         id: n_dimlvl
@@ -6092,8 +6368,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.decrement:
                         id: n_dim_to
@@ -6128,8 +6408,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.increment:
                         id: n_dim_to
@@ -6156,8 +6440,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.decrement:
                         id: n_off_to
@@ -6192,8 +6480,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.increment:
                         id: n_off_to
@@ -6241,8 +6533,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.decrement:
                         id: n_alert
@@ -6277,8 +6573,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.increment:
                         id: n_alert
@@ -6305,8 +6605,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.decrement:
                         id: n_announce
@@ -6341,8 +6645,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - number.increment:
                         id: n_announce
@@ -6363,8 +6671,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - script.execute: play_chime
                   widgets:
@@ -6383,8 +6695,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: tts.speak
@@ -6437,8 +6753,12 @@ lvgl:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
                   checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
                     border_color: ${c_gold}
                     border_width: 2
+                    text_color: ${c_text}
                   on_long_press:
                     - button.press: btn_restart
                   widgets:
@@ -6512,6 +6832,7 @@ text_sensor:
             id: grp_kitchen
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_kitchen_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_kitchen_0
     entity_id: ${kitchen_1_entity}
@@ -6552,6 +6873,7 @@ text_sensor:
             id: grp_living
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_living_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_living_0
     entity_id: ${living_1_entity}
@@ -6592,6 +6914,7 @@ text_sensor:
             id: grp_dining
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_dining_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_dining_0
     entity_id: ${dining_1_entity}
@@ -6635,6 +6958,7 @@ text_sensor:
             id: grp_office
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_office_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_office_0
     entity_id: ${office_1_entity}
@@ -6678,6 +7002,7 @@ text_sensor:
             id: grp_bedroom
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_bedroom_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_bedroom_0
     entity_id: ${bedroom_1_entity}
@@ -6721,6 +7046,7 @@ text_sensor:
             id: grp_bathroom
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_bathroom_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_bathroom_0
     entity_id: ${bathroom_1_entity}
@@ -6761,6 +7087,7 @@ text_sensor:
             id: grp_other
             state:
               checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_other_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
   - platform: homeassistant
     id: st_c_other_0
     entity_id: ${other_1_entity}
