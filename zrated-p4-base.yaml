@@ -33,7 +33,8 @@ substitutions:
   c_down: '0xEF5350'
   media_player_entity: media_player.kitchen
   home_volume_entity: media_player.kitchen
-  art_url_entity: sensor.album_art_for_media_player_kitchen_esphome_image_url
+  art_url_entity: sensor.album_art_for_media_player_kitchen_esphome_image_url_2
+  art_file: media_album_360.bmp
   script_volume_up: script.sonos_volume_up
   script_volume_down: script.sonos_volume_down
   script_group_all: script.sonos_group_all
@@ -429,21 +430,36 @@ image:
     id: art_blank
     file: ${blank_art_file}
     type: RGB565
-    resize: 200x200
+    resize: 250x250
+  - platform: file
+    id: art_blank_big
+    file: ${blank_art_file}
+    type: RGB565
+    resize: 360x360
   - platform: online_image
     id: art_online
-    url: ${ha_base_url}/local/media_album.bmp
+    url: ${ha_base_url}/local/${art_file}
     format: BMP
     type: RGB565
-    resize: 200x200
+    resize: 250x250
     update_interval: never
     on_download_finished:
       - lvgl.image.update:
           id: img_home_art
           src: art_online
+    on_error:
+      - logger.log: Album art download failed
+  - platform: online_image
+    id: art_big
+    url: ${ha_base_url}/local/${art_file}
+    format: BMP
+    type: RGB565
+    resize: 360x360
+    update_interval: never
+    on_download_finished:
       - lvgl.image.update:
           id: img_media_art
-          src: art_online
+          src: art_big
     on_error:
       - logger.log: Album art download failed
   - platform: online_image
@@ -1262,9 +1278,9 @@ lvgl:
           widgets:
             - obj:
                 x: 262
-                y: 190
+                y: 216
                 width: 500
-                height: 224
+                height: 168
                 styles: st_card
                 scrollable: false
                 clickable: true
@@ -1334,34 +1350,6 @@ lvgl:
                         - lvgl.label.update:
                             id: lp_pct
                             text: !lambda 'char b[16]; snprintf(b, sizeof(b), "%d%%", (int) x); return std::string(b);'
-                  - button:
-                      x: 20
-                      y: 168
-                      width: 220
-                      height: 44
-                      styles: st_btn
-                      scrollable: false
-                      pressed:
-                        bg_color: '0x4A4A4A'
-                        bg_opa: COVER
-                      checked:
-                        bg_color: ${c_btn_top}
-                        bg_grad_color: ${c_btn_bot}
-                        bg_opa: COVER
-                        border_color: ${c_gold}
-                        border_width: 2
-                        text_color: ${c_text}
-                      on_click:
-                        - homeassistant.action:
-                            action: light.turn_off
-                            data:
-                              entity_id: !lambda 'return id(pop_light);'
-                        - lvgl.widget.hide: ov_light
-                      widgets:
-                        - label:
-                            align: CENTER
-                            text: Turn off
-                            text_font: montserrat_16
       - obj:
           id: ov_fan
           x: 0
@@ -3543,47 +3531,38 @@ lvgl:
             widgets:
               - image:
                   id: img_home_art
-                  x: 53
-                  y: 12
-                  width: 200
-                  height: 200
+                  x: 28
+                  y: 10
+                  width: 250
+                  height: 250
                   src: art_blank
-              - obj:
-                  x: 8
-                  y: 218
-                  width: 290
-                  height: 30
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: hm_title
-                        text: --
-                        text_font: montserrat_20
-                        text_color: ${c_text}
-                        align: CENTER
-                        long_mode: DOT
-                        width: 286
-                        text_align: CENTER
-              - obj:
-                  x: 8
-                  y: 248
-                  width: 290
-                  height: 22
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: hm_state
-                        text: ''
-                        text_font: montserrat_14
-                        text_color: ${c_dim}
-                        align: CENTER
+              - label:
+                  id: hm_title
+                  x: 10
+                  y: 266
+                  text: --
+                  text_font: montserrat_20
+                  text_color: ${c_text}
+                  width: 286
+                  height: 48
+                  long_mode: DOT
+                  text_align: CENTER
+              - label:
+                  id: hm_state
+                  x: 10
+                  y: 318
+                  text: ''
+                  text_font: montserrat_14
+                  text_color: ${c_dim}
+                  width: 286
+                  height: 18
+                  long_mode: DOT
+                  text_align: CENTER
               - button:
                   x: 10
-                  y: 278
+                  y: 346
                   width: 74
-                  height: 56
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3608,9 +3587,9 @@ lvgl:
                         text_font: mdi_26
               - button:
                   x: 90
-                  y: 278
+                  y: 346
                   width: 126
-                  height: 56
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3636,9 +3615,9 @@ lvgl:
                         id: hm_play
               - button:
                   x: 222
-                  y: 278
+                  y: 346
                   width: 74
-                  height: 56
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3663,9 +3642,9 @@ lvgl:
                         text_font: mdi_26
               - button:
                   x: 10
-                  y: 346
-                  width: 52
-                  height: 52
+                  y: 408
+                  width: 92
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3686,34 +3665,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: hm_vol
-                  x: 78
-                  y: 367
-                  width: 118
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${home_volume_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 106
+                  y: 408
+                  width: 94
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: hm_vol_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 212
-                  y: 346
-                  width: 52
-                  height: 52
+                  x: 204
+                  y: 408
+                  width: 92
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3734,19 +3704,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: hm_vol_lbl
-                  x: 268
-                  y: 364
-                  text: --
-                  text_font: montserrat_14
-                  text_color: ${c_soft}
               - button:
                   id: hm_src0
                   x: 10
-                  y: 410
+                  y: 466
                   width: 92
-                  height: 56
+                  height: 50
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3773,9 +3736,9 @@ lvgl:
               - button:
                   id: hm_src1
                   x: 107
-                  y: 410
+                  y: 466
                   width: 92
-                  height: 56
+                  height: 50
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3802,9 +3765,9 @@ lvgl:
               - button:
                   id: hm_src2
                   x: 204
-                  y: 410
+                  y: 466
                   width: 92
-                  height: 56
+                  height: 50
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3828,31 +3791,6 @@ lvgl:
                         align: CENTER
                         text: ${source_3_label}
                         text_font: montserrat_16
-              - button:
-                  x: 10
-                  y: 472
-                  width: 286
-                  height: 46
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: ${script_group_all}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Group all
-                        text_font: montserrat_16
     - id: pg_media
       bg_color: ${c_bg}
       scrollable: false
@@ -3864,57 +3802,45 @@ lvgl:
         - obj:
             x: 8
             y: 64
-            width: 308
+            width: 440
             height: 528
             styles: st_card
             scrollable: false
             widgets:
               - image:
                   id: img_media_art
-                  x: 53
-                  y: 14
-                  width: 200
-                  height: 200
-                  src: art_blank
-              - obj:
-                  x: 8
-                  y: 226
-                  width: 290
-                  height: 34
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: md_title
-                        text: --
-                        text_font: montserrat_24
-                        text_color: ${c_text}
-                        align: CENTER
-                        long_mode: DOT
-                        width: 286
-                        text_align: CENTER
-              - obj:
-                  x: 8
-                  y: 262
-                  width: 290
-                  height: 40
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: md_state
-                        text: ''
-                        text_font: montserrat_16
-                        text_color: ${c_dim}
-                        align: CENTER
-                        long_mode: DOT
-                        width: 286
-                        text_align: CENTER
-              - button:
+                  x: 39
+                  y: 10
+                  width: 360
+                  height: 360
+                  src: art_blank_big
+              - label:
+                  id: md_title
                   x: 10
-                  y: 326
-                  width: 76
-                  height: 64
+                  y: 378
+                  text: --
+                  text_font: montserrat_24
+                  text_color: ${c_text}
+                  width: 418
+                  height: 58
+                  long_mode: DOT
+                  text_align: CENTER
+              - label:
+                  id: md_state
+                  x: 10
+                  y: 440
+                  text: ''
+                  text_font: montserrat_16
+                  text_color: ${c_dim}
+                  width: 418
+                  height: 20
+                  long_mode: DOT
+                  text_align: CENTER
+              - button:
+                  x: 12
+                  y: 468
+                  width: 64
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3938,10 +3864,10 @@ lvgl:
                         text: 󰒮
                         text_font: mdi_26
               - button:
-                  x: 92
-                  y: 326
-                  width: 122
-                  height: 64
+                  x: 82
+                  y: 468
+                  width: 96
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3963,13 +3889,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: 󰐊
-                        text_font: mdi_52
+                        text_font: mdi_26
                         id: md_play
               - button:
-                  x: 220
-                  y: 326
-                  width: 76
-                  height: 64
+                  x: 184
+                  y: 468
+                  width: 64
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -3993,10 +3919,10 @@ lvgl:
                         text: 󰒭
                         text_font: mdi_26
               - button:
-                  x: 10
-                  y: 460
-                  width: 286
-                  height: 56
+                  x: 306
+                  y: 468
+                  width: 120
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4016,11 +3942,11 @@ lvgl:
                     - label:
                         align: CENTER
                         text: Group all
-                        text_font: montserrat_20
+                        text_font: montserrat_14
         - obj:
-            x: 324
+            x: 456
             y: 64
-            width: 200
+            width: 150
             height: 528
             styles: st_card
             scrollable: false
@@ -4028,9 +3954,9 @@ lvgl:
               - button:
                   id: md_src0
                   x: 6
-                  y: 8
-                  width: 186
-                  height: 66
+                  y: 10
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4053,13 +3979,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_1_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
               - button:
                   id: md_src1
                   x: 6
-                  y: 81
-                  width: 186
-                  height: 66
+                  y: 84
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4082,13 +4008,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_2_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
               - button:
                   id: md_src2
                   x: 6
-                  y: 154
-                  width: 186
-                  height: 66
+                  y: 158
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4111,13 +4037,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_3_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
               - button:
                   id: md_src3
                   x: 6
-                  y: 227
-                  width: 186
-                  height: 66
+                  y: 232
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4140,13 +4066,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_4_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
               - button:
                   id: md_src4
                   x: 6
-                  y: 300
-                  width: 186
-                  height: 66
+                  y: 306
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4169,13 +4095,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_5_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
               - button:
                   id: md_src5
                   x: 6
-                  y: 373
-                  width: 186
-                  height: 66
+                  y: 380
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4198,13 +4124,13 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_6_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
               - button:
                   id: md_src6
                   x: 6
-                  y: 446
-                  width: 186
-                  height: 66
+                  y: 454
+                  width: 136
+                  height: 56
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4227,21 +4153,21 @@ lvgl:
                     - label:
                         align: CENTER
                         text: ${source_7_label}
-                        text_font: montserrat_18
+                        text_font: montserrat_16
         - obj:
-            x: 532
+            x: 614
             y: 64
-            width: 484
+            width: 402
             height: 528
             styles: st_card
             scrollable: false
             widgets:
               - button:
                   id: sp_kitchen
-                  x: 8
-                  y: 8
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 12
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4279,10 +4205,10 @@ lvgl:
                         text: Kitchen
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 13
+                  x: 190
+                  y: 14
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4306,34 +4232,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_kitchen
-                  x: 218
-                  y: 36
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_kitchen_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 14
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_kitchen_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 13
+                  x: 336
+                  y: 14
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4357,19 +4274,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_kitchen_lbl
-                  x: 436
-                  y: 33
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
               - button:
                   id: sp_living
-                  x: 8
-                  y: 81
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 86
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4407,10 +4317,10 @@ lvgl:
                         text: Living
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 86
+                  x: 190
+                  y: 88
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4434,34 +4344,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_living
-                  x: 218
-                  y: 109
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_living_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 88
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_living_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 86
+                  x: 336
+                  y: 88
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4485,19 +4386,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_living_lbl
-                  x: 436
-                  y: 106
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
               - button:
                   id: sp_dining
-                  x: 8
-                  y: 154
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 160
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4535,10 +4429,10 @@ lvgl:
                         text: Dining
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 159
+                  x: 190
+                  y: 162
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4562,34 +4456,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_dining
-                  x: 218
-                  y: 182
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_dining_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 162
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_dining_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 159
+                  x: 336
+                  y: 162
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4613,19 +4498,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_dining_lbl
-                  x: 436
-                  y: 179
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
               - button:
                   id: sp_office
-                  x: 8
-                  y: 227
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 234
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4663,10 +4541,10 @@ lvgl:
                         text: Office
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 232
+                  x: 190
+                  y: 236
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4690,34 +4568,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_office
-                  x: 218
-                  y: 255
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_office_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 236
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_office_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 232
+                  x: 336
+                  y: 236
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4741,19 +4610,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_office_lbl
-                  x: 436
-                  y: 252
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
               - button:
                   id: sp_bedroom
-                  x: 8
-                  y: 300
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 308
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4791,10 +4653,10 @@ lvgl:
                         text: Bedroom
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 305
+                  x: 190
+                  y: 310
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4818,34 +4680,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_bedroom
-                  x: 218
-                  y: 328
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_bedroom_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 310
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_bedroom_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 305
+                  x: 336
+                  y: 310
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4869,19 +4722,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_bedroom_lbl
-                  x: 436
-                  y: 325
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
               - button:
                   id: sp_bathroom
-                  x: 8
-                  y: 373
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 382
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4919,10 +4765,10 @@ lvgl:
                         text: Bathroom
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 378
+                  x: 190
+                  y: 384
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4946,34 +4792,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_bathroom
-                  x: 218
-                  y: 401
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_bathroom_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 384
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_bathroom_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 378
+                  x: 336
+                  y: 384
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -4997,19 +4834,12 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_bathroom_lbl
-                  x: 436
-                  y: 398
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
               - button:
                   id: sp_patio
-                  x: 8
-                  y: 446
-                  width: 128
-                  height: 66
+                  x: 10
+                  y: 456
+                  width: 160
+                  height: 52
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -5047,10 +4877,10 @@ lvgl:
                         text: Patio
                         text_font: montserrat_16
               - button:
-                  x: 142
-                  y: 451
+                  x: 190
+                  y: 458
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -5074,34 +4904,25 @@ lvgl:
                         align: CENTER
                         text: 󰝞
                         text_font: mdi_26
-              - slider:
-                  id: sl_patio
-                  x: 218
-                  y: 474
-                  width: 130
-                  height: 10
-                  min_value: 0
-                  max_value: 100
-                  value: 0
-                  bg_color: '0x333333'
-                  bg_opa: COVER
-                  indicator:
-                    bg_color: ${c_gold}
-                  knob:
-                    bg_color: '0xDDDDDD'
-                    pad_all: 8
-                  ext_click_area: 14
-                  on_release:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_patio_entity}
-                          volume_level: !lambda 'return x / 100.0f;'
+              - obj:
+                  x: 254
+                  y: 458
+                  width: 74
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: sl_patio_lbl
+                        text: --
+                        text_font: montserrat_16
+                        text_color: ${c_soft}
+                        align: CENTER
               - button:
-                  x: 368
-                  y: 451
+                  x: 336
+                  y: 458
                   width: 56
-                  height: 56
+                  height: 48
                   styles: st_btn
                   scrollable: false
                   pressed:
@@ -5125,13 +4946,6 @@ lvgl:
                         align: CENTER
                         text: 󰝝
                         text_font: mdi_26
-              - label:
-                  id: sl_patio_lbl
-                  x: 436
-                  y: 471
-                  text: --
-                  text_font: montserrat_16
-                  text_color: ${c_soft}
     - id: pg_printer
       bg_color: ${c_bg}
       scrollable: false
@@ -7167,6 +6981,7 @@ text_sensor:
       then:
         - delay: 2s
         - component.update: art_online
+        - component.update: art_big
   - platform: homeassistant
     id: art_url
     entity_id: ${art_url_entity}
@@ -7175,6 +6990,10 @@ text_sensor:
       then:
         - online_image.set_url:
             id: art_online
+            url: !lambda 'return x;'
+            update: true
+        - online_image.set_url:
+            id: art_big
             url: !lambda 'return x;'
             update: true
   - platform: homeassistant
@@ -7551,9 +7370,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_kitchen
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_kitchen_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7564,9 +7380,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_living
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_living_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7577,9 +7390,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_dining
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_dining_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7590,9 +7400,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_office
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_office_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7603,9 +7410,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_bedroom
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_bedroom_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7616,9 +7420,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_bathroom
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_bathroom_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7629,9 +7430,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: sl_patio
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: sl_patio_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
@@ -7642,9 +7440,6 @@ sensor:
     attribute: volume_level
     on_value:
       then:
-        - lvgl.slider.update:
-            id: hm_vol
-            value: !lambda 'return (int) roundf(x * 100);'
         - lvgl.label.update:
             id: hm_vol_lbl
             text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
