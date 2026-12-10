@@ -1,0 +1,46 @@
+# =============================================================================
+#  Local device file  -  Office, CrowPanel 7" ESP32-P4
+#  Copy into /config/esphome/. Keep logo.bmp and blank_album.bmp in
+#  /config/esphome/custom/ (same files the 4.3" panel already uses).
+# =============================================================================
+substitutions:
+  device_name: zrated-office-7
+  friendly_name: "Z-Rated Office 7"
+  ha_base_url: "http://ha.7p.net"
+  # HA builds this from the friendly name; confirm it after the first connect
+  self_media_player: media_player.z_rated_office_7_speaker
+  # --- board revision (check the silkscreen on the back) ---
+  #  V1.1 / V1.2 : leave as is, use zrated-p4-audio-v1.yaml
+  #  V2.0        : set "false" and use zrated-p4-audio-v2.yaml
+  p4_engineering_sample: "true"
+
+packages:
+  zrated:
+    url: https://github.com/zembrzycki/zrated-scene-controller
+    ref: main
+    files:
+      - zrated-p4-base.yaml
+      - zrated-p4-hw.yaml
+      - zrated-p4-audio-v1.yaml
+    refresh: 300s
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+  post_connect_roaming: false
+  reboot_timeout: 15min
+  ap:
+    ssid: "${device_name}"
+    password: !secret ap_password
+
+captive_portal:
+
+# secrets stay in this file: remote packages cannot use !secret
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password

@@ -1,0 +1,56 @@
+# =============================================================================
+#  Z-Rated P4  -  audio for board V1.0 / V1.1 / V1.2
+#  NS4168 I2S class-D amps: LRCLK 21, BCLK 22, DOUT 23, amp enable 30 (active LOW)
+# =============================================================================
+substitutions:
+  amp_inverted: "true"
+
+i2s_audio:
+  - id: i2s_out
+    i2s_lrclk_pin: GPIO21
+    i2s_bclk_pin: GPIO22
+
+switch:
+  - platform: gpio
+    id: amp_enable
+    name: "Speaker Amp"
+    pin:
+      number: GPIO30
+      inverted: ${amp_inverted}
+    restore_mode: ALWAYS_ON
+
+speaker:
+  - platform: i2s_audio
+    id: spk_hw
+    i2s_audio_id: i2s_out
+    i2s_dout_pin: GPIO23
+    dac_type: external
+    channel: mono
+    sample_rate: 48000
+  # one hardware speaker, two sources: chimes and HA announcements
+  - platform: mixer
+    id: spk_mixer
+    output_speaker: spk_hw
+    num_channels: 1
+    source_speakers:
+      - id: mix_chime
+      - id: mix_media
+  - platform: resampler
+    id: spk_chime
+    output_speaker: mix_chime
+  - platform: resampler
+    id: spk_media
+    output_speaker: mix_media
+
+media_player:
+  - platform: speaker
+    id: panel_player
+    name: "Speaker"
+    announcement_pipeline:
+      speaker: spk_media
+      format: FLAC
+      num_channels: 1
+
+rtttl:
+  id: rtttl_player
+  speaker: spk_chime
