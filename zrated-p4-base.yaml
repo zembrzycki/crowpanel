@@ -33,8 +33,8 @@ substitutions:
   c_down: '0xEF5350'
   media_player_entity: media_player.kitchen
   home_volume_entity: media_player.kitchen
-  art_url_entity: sensor.album_art_for_media_player_kitchen_esphome_image_url_2
-  art_file: media_album_360.bmp
+  art_url_entity: sensor.album_art_for_media_player_kitchen_esphome_image_url
+  art_file: media_album.bmp
   script_volume_up: script.sonos_volume_up
   script_volume_down: script.sonos_volume_down
   script_group_all: script.sonos_group_all
