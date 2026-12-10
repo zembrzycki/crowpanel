@@ -32,7 +32,6 @@ esp32:
     type: esp-idf
     advanced:
       execute_from_psram: true
-      enable_idf_experimental_features: true
 
 psram:
   speed: 200MHz
@@ -50,7 +49,6 @@ logger:
 # The P4 has no radio. Wi-Fi runs through the on-board ESP32-C6.
 esp32_hosted:
   variant: esp32c6
-  active_high: true
   reset_pin: GPIO32
   cmd_pin: GPIO19
   clk_pin: GPIO18
