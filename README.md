@@ -8,9 +8,13 @@ V1.x audio: NS4168, LRCLK21 BCLK22 DOUT23, amp enable 30 active LOW.
 V2.0 audio (from schematic, untested): ES8311 (MCLK24) into NS4263B; amp polarity inferred active high. No Elecrow V2.0 example code.
 engineering_sample: true for V1.x, false for V2.0.
 
-Mockups: https://claude.ai/artifact/W3iCy9LcEq86bKsRgefijZ
 
-Code (delivered 2026-12-10; config validates on ESPHome 2026.11.2; never compiled or run on hardware)
+<img width="2048" height="1200" alt="Home" src="https://github.com/user-attachments/assets/a2efba53-7713-4f0b-91d5-8be2da41945b" />
+
+<img width="2048" height="1200" alt="Markets" src="https://github.com/user-attachments/assets/23fb9097-1e3b-4cfb-82af-8805bfd8b7a2" />
+
+<img width="2048" height="1200" alt="Printer" src="https://github.com/user-attachments/assets/3e77da16-4f1f-4fb4-816b-75c2d0a8959d" />
+
 
 zrated-p4-base.yaml (UI), zrated-p4-hw.yaml, zrated-p4-audio-v1.yaml / -v2.yaml: go to root of zrated-scene-controller.
 zrated-office-7.yaml: local file, holds all secrets (remote packages cannot).
