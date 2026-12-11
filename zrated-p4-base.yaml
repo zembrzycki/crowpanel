@@ -37,7 +37,6 @@ substitutions:
   art_file: media_album.bmp
   script_volume_up: script.sonos_volume_up
   script_volume_down: script.sonos_volume_down
-  script_group_all: script.sonos_group_all
   tts_entity: tts.piper
   self_media_player: media_player.z_rated_office_7_speaker
   tts_test_message: This is a test announcement.
@@ -91,19 +90,10 @@ substitutions:
   source_3_name: SiriusXM Chill
   source_4_label: EDM Hits
   source_4_name: EDM Hits
-  source_5_label: House
-  source_5_name: House Station
-  source_6_label: Melodic
-  source_6_name: Melodic House
-  source_7_label: Elevations
-  source_7_name: Elevations
-  speaker_kitchen_entity: media_player.kitchen
-  speaker_living_entity: media_player.living_room
-  speaker_dining_entity: media_player.dining_room
-  speaker_office_entity: media_player.office
-  speaker_bedroom_entity: media_player.bedroom
-  speaker_bathroom_entity: media_player.bathroom
-  speaker_patio_entity: media_player.patio
+  source_5_label: Aoki
+  source_5_name: "CH 735 - Steve Aoki's Remix Radio"
+  source_6_label: Elevations
+  source_6_name: Elevations
   printer_prefix: p1p_01s00d483100013
 
 # -----------------------------------------------------------------------------
@@ -387,6 +377,15 @@ font:
       - "\U000F1A6B"
       - "\U000F1A6C"
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_36
+    size: 36
+    bpp: 4
+    glyphs:
+      - "\U000F03E4"
+      - "\U000F040A"
+      - "\U000F075D"
+      - "\U000F075E"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_52
     size: 52
     bpp: 4
@@ -435,7 +434,7 @@ image:
     id: art_blank_big
     file: ${blank_art_file}
     type: RGB565
-    resize: 360x360
+    resize: 256x256
   - platform: online_image
     id: art_online
     url: ${ha_base_url}/local/${art_file}
@@ -454,7 +453,7 @@ image:
     url: ${ha_base_url}/local/${art_file}
     format: BMP
     type: RGB565
-    resize: 360x360
+    resize: 256x256
     update_interval: never
     on_download_finished:
       - lvgl.image.update:
@@ -693,7 +692,11 @@ script:
           lv_label_set_text(id(hm_title), title.c_str());
           lv_label_set_text(id(md_title), title.c_str());
           lv_label_set_text(id(hm_state), sub.c_str());
-          lv_label_set_text(id(md_state), sub.c_str());
+          std::string album = id(mp_album).state;
+          if (album == "unknown" || album == "unavailable" || album == "None") album = "";
+          std::string who = (artist == "unknown" || artist == "unavailable" || artist == "None") ? "" : artist;
+          lv_label_set_text(id(md_album), album.c_str());
+          lv_label_set_text(id(md_artist), who.c_str());
           const char *g = id(mp_state).state == "playing" ? "\U000F03E4" : "\U000F040A";
           lv_label_set_text(id(hm_play), g);
           lv_label_set_text(id(md_play), g);
@@ -703,27 +706,15 @@ script:
       - lambda: |-
           std::string s = id(mp_source).state;
           lv_obj_t *h[] = {id(hm_src0), id(hm_src1), id(hm_src2)};
-          lv_obj_t *m[] = {id(md_src0), id(md_src1), id(md_src2), id(md_src3), id(md_src4), id(md_src5), id(md_src6)};
-          const char *names[] = {"${source_1_name}", "${source_2_name}", "${source_3_name}", "${source_4_name}", "${source_5_name}", "${source_6_name}", "${source_7_name}"};
+          lv_obj_t *m[] = {id(md_src0), id(md_src1), id(md_src2), id(md_src3), id(md_src4), id(md_src5)};
+          const char *names[] = {"${source_1_name}", "${source_2_name}", "${source_3_name}", "${source_4_name}", "${source_5_name}", "${source_6_name}"};
           std::string title = id(mp_title).state;
-          const char *labels[] = {"${source_1_label}", "${source_2_label}", "${source_3_label}", "${source_4_label}", "${source_5_label}", "${source_6_label}", "${source_7_label}"};
+          const char *labels[] = {"${source_1_label}", "${source_2_label}", "${source_3_label}", "${source_4_label}", "${source_5_label}", "${source_6_label}"};
           bool channel = title.rfind("CH ", 0) == 0;
-          for (int i = 0; i < 7; i++) {
+          for (int i = 0; i < 6; i++) {
             bool on = s == names[i] || (channel && title.find(labels[i]) != std::string::npos);
             if (on) lv_obj_add_state(m[i], LV_STATE_CHECKED); else lv_obj_remove_state(m[i], LV_STATE_CHECKED);
             if (i < 3) { if (on) lv_obj_add_state(h[i], LV_STATE_CHECKED); else lv_obj_remove_state(h[i], LV_STATE_CHECKED); }
-          }
-  - id: group_render
-    mode: restart
-    then:
-      - lambda: |-
-          std::string g = id(grp_members).state;
-          lv_obj_t *b[] = {id(sp_kitchen), id(sp_living), id(sp_dining), id(sp_office), id(sp_bedroom), id(sp_bathroom), id(sp_patio)};
-          const char *e[] = {"${speaker_kitchen_entity}", "${speaker_living_entity}", "${speaker_dining_entity}", "${speaker_office_entity}", "${speaker_bedroom_entity}", "${speaker_bathroom_entity}", "${speaker_patio_entity}"};
-          for (int i = 0; i < 7; i++) {
-            // quoted match so media_player.bed does not match media_player.bedroom
-            std::string q = std::string("'") + e[i] + "'";
-            if (g.find(q) != std::string::npos) lv_obj_add_state(b[i], LV_STATE_CHECKED); else lv_obj_remove_state(b[i], LV_STATE_CHECKED);
           }
   - id: printer_render
     mode: restart
@@ -3799,1153 +3790,300 @@ lvgl:
             id: set_tab
             idx: 1
       widgets:
-        - obj:
-            x: 8
-            y: 64
-            width: 440
-            height: 528
-            styles: st_card
+        # Layout carried over from the 4.3" panel: art left, gold text right,
+        # volume / play / volume below the art, stations bottom right.
+        - image:
+            id: img_media_art
+            x: 64
+            y: 104
+            width: 256
+            height: 256
+            src: art_blank_big
+        - label:
+            id: md_title
+            x: 360
+            y: 122
+            width: 600
+            height: 52
+            text: --
+            text_font: montserrat_44
+            text_color: ${c_gold}
+            text_align: RIGHT
+            long_mode: DOT
+        - label:
+            id: md_album
+            x: 360
+            y: 230
+            width: 600
+            height: 32
+            text: ''
+            text_font: montserrat_28
+            text_color: ${c_gold}
+            text_align: RIGHT
+            long_mode: DOT
+        - label:
+            id: md_artist
+            x: 360
+            y: 278
+            width: 600
+            height: 32
+            text: ''
+            text_font: montserrat_28
+            text_color: ${c_gold}
+            text_align: RIGHT
+            long_mode: DOT
+        - button:
+            x: 64
+            y: 442
+            width: 76
+            height: 76
+            styles: st_btn
+            bg_color: '0x444444'
+            bg_grad_color: '0x444444'
+            border_width: 0
             scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: ${script_volume_down}
             widgets:
-              - image:
-                  id: img_media_art
-                  x: 39
-                  y: 10
-                  width: 360
-                  height: 360
-                  src: art_blank_big
               - label:
-                  id: md_title
-                  x: 10
-                  y: 378
-                  text: --
-                  text_font: montserrat_24
-                  text_color: ${c_text}
-                  width: 418
-                  height: 58
-                  long_mode: DOT
-                  text_align: CENTER
+                  align: CENTER
+                  text: "\U000F075E"
+                  text_font: mdi_36
+        - button:
+            x: 154
+            y: 442
+            width: 76
+            height: 76
+            styles: st_btn
+            bg_color: '0x444444'
+            bg_grad_color: '0x444444'
+            border_width: 0
+            scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.media_play_pause
+                  data:
+                    entity_id: ${media_player_entity}
+            widgets:
               - label:
-                  id: md_state
-                  x: 10
-                  y: 440
-                  text: ''
-                  text_font: montserrat_16
-                  text_color: ${c_dim}
-                  width: 418
-                  height: 20
-                  long_mode: DOT
-                  text_align: CENTER
-              - button:
-                  x: 12
-                  y: 468
-                  width: 64
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.media_previous_track
-                        data:
-                          entity_id: ${media_player_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰒮
-                        text_font: mdi_26
-              - button:
-                  x: 82
-                  y: 468
-                  width: 96
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.media_play_pause
-                        data:
-                          entity_id: ${media_player_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰐊
-                        text_font: mdi_26
-                        id: md_play
-              - button:
-                  x: 184
-                  y: 468
-                  width: 64
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.media_next_track
-                        data:
-                          entity_id: ${media_player_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰒭
-                        text_font: mdi_26
-              - button:
-                  x: 306
-                  y: 468
-                  width: 120
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: ${script_group_all}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Group all
-                        text_font: montserrat_14
-        - obj:
-            x: 456
-            y: 64
-            width: 150
-            height: 528
-            styles: st_card
+                  id: md_play
+                  align: CENTER
+                  text: "\U000F040A"
+                  text_font: mdi_36
+        - button:
+            x: 244
+            y: 442
+            width: 76
+            height: 76
+            styles: st_btn
+            bg_color: '0x444444'
+            bg_grad_color: '0x444444'
+            border_width: 0
             scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: ${script_volume_up}
             widgets:
-              - button:
-                  id: md_src0
-                  x: 6
-                  y: 10
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_1_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_1_label}
-                        text_font: montserrat_16
-              - button:
-                  id: md_src1
-                  x: 6
-                  y: 84
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_2_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_2_label}
-                        text_font: montserrat_16
-              - button:
-                  id: md_src2
-                  x: 6
-                  y: 158
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_3_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_3_label}
-                        text_font: montserrat_16
-              - button:
-                  id: md_src3
-                  x: 6
-                  y: 232
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_4_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_4_label}
-                        text_font: montserrat_16
-              - button:
-                  id: md_src4
-                  x: 6
-                  y: 306
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_5_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_5_label}
-                        text_font: montserrat_16
-              - button:
-                  id: md_src5
-                  x: 6
-                  y: 380
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_6_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_6_label}
-                        text_font: montserrat_16
-              - button:
-                  id: md_src6
-                  x: 6
-                  y: 454
-                  width: 136
-                  height: 56
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_7_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_7_label}
-                        text_font: montserrat_16
-        - obj:
-            x: 614
-            y: 64
-            width: 402
-            height: 528
-            styles: st_card
+              - label:
+                  align: CENTER
+                  text: "\U000F075D"
+                  text_font: mdi_36
+        - button:
+            id: md_src0
+            x: 444
+            y: 411
+            width: 164
+            height: 64
+            styles: st_btn
+            bg_color: '0x333333'
+            bg_grad_color: '0x333333'
+            border_width: 0
             scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.select_source
+                  data:
+                    entity_id: ${media_player_entity}
+                    source: "${source_1_name}"
             widgets:
-              - button:
-                  id: sp_kitchen
-                  x: 10
-                  y: 12
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_kitchen_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_kitchen), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_kitchen_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_kitchen_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Kitchen
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 14
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_kitchen_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_kitchen).state) ? 0.0f : id(vol_kitchen).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 14
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_kitchen_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 14
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_kitchen_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_kitchen).state) ? 0.0f : id(vol_kitchen).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: sp_living
-                  x: 10
-                  y: 86
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_living_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_living), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_living_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_living_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Living
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 88
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_living_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_living).state) ? 0.0f : id(vol_living).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 88
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_living_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 88
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_living_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_living).state) ? 0.0f : id(vol_living).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: sp_dining
-                  x: 10
-                  y: 160
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_dining_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_dining), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_dining_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_dining_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Dining
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 162
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_dining_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_dining).state) ? 0.0f : id(vol_dining).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 162
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_dining_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 162
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_dining_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_dining).state) ? 0.0f : id(vol_dining).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: sp_office
-                  x: 10
-                  y: 234
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_office_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_office), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_office_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_office_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Office
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 236
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_office_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_office).state) ? 0.0f : id(vol_office).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 236
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_office_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 236
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_office_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_office).state) ? 0.0f : id(vol_office).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: sp_bedroom
-                  x: 10
-                  y: 308
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_bedroom_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_bedroom), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_bedroom_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_bedroom_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Bedroom
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 310
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_bedroom_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_bedroom).state) ? 0.0f : id(vol_bedroom).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 310
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_bedroom_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 310
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_bedroom_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_bedroom).state) ? 0.0f : id(vol_bedroom).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: sp_bathroom
-                  x: 10
-                  y: 382
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_bathroom_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_bathroom), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_bathroom_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_bathroom_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Bathroom
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 384
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_bathroom_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_bathroom).state) ? 0.0f : id(vol_bathroom).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 384
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_bathroom_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 384
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_bathroom_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_bathroom).state) ? 0.0f : id(vol_bathroom).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: sp_patio
-                  x: 10
-                  y: 456
-                  width: 160
-                  height: 52
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - if:
-                        condition:
-                          lambda: return std::string("${speaker_patio_entity}") != "${media_player_entity}";
-                        then:
-                          - if:
-                              condition:
-                                lambda: return lv_obj_has_state(id(sp_patio), LV_STATE_CHECKED);
-                              then:
-                                - homeassistant.action:
-                                    action: media_player.unjoin
-                                    data:
-                                      entity_id: ${speaker_patio_entity}
-                              else:
-                                - homeassistant.action:
-                                    action: media_player.join
-                                    data:
-                                      entity_id: ${media_player_entity}
-                                      group_members: ${speaker_patio_entity}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: Patio
-                        text_font: montserrat_16
-              - button:
-                  x: 190
-                  y: 458
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_patio_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_patio).state) ? 0.0f : id(vol_patio).state; v += -0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
-              - obj:
-                  x: 254
-                  y: 458
-                  width: 74
-                  height: 48
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: sl_patio_lbl
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
-                        align: CENTER
-              - button:
-                  x: 336
-                  y: 458
-                  width: 56
-                  height: 48
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.volume_set
-                        data:
-                          entity_id: ${speaker_patio_entity}
-                          volume_level: !lambda 'float v = std::isnan(id(vol_patio).state) ? 0.0f : id(vol_patio).state; v += 0.02f; return v < 0 ? 0.0f : (v > 1 ? 1.0f : v);'
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
+              - label:
+                  align: CENTER
+                  text: "${source_1_label}"
+                  text_font: montserrat_18
+        - button:
+            id: md_src1
+            x: 620
+            y: 411
+            width: 164
+            height: 64
+            styles: st_btn
+            bg_color: '0x333333'
+            bg_grad_color: '0x333333'
+            border_width: 0
+            scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.select_source
+                  data:
+                    entity_id: ${media_player_entity}
+                    source: "${source_2_name}"
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "${source_2_label}"
+                  text_font: montserrat_18
+        - button:
+            id: md_src2
+            x: 796
+            y: 411
+            width: 164
+            height: 64
+            styles: st_btn
+            bg_color: '0x333333'
+            bg_grad_color: '0x333333'
+            border_width: 0
+            scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.select_source
+                  data:
+                    entity_id: ${media_player_entity}
+                    source: "${source_3_name}"
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "${source_3_label}"
+                  text_font: montserrat_18
+        - button:
+            id: md_src3
+            x: 444
+            y: 485
+            width: 164
+            height: 64
+            styles: st_btn
+            bg_color: '0x333333'
+            bg_grad_color: '0x333333'
+            border_width: 0
+            scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.select_source
+                  data:
+                    entity_id: ${media_player_entity}
+                    source: "${source_4_name}"
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "${source_4_label}"
+                  text_font: montserrat_18
+        - button:
+            id: md_src4
+            x: 620
+            y: 485
+            width: 164
+            height: 64
+            styles: st_btn
+            bg_color: '0x333333'
+            bg_grad_color: '0x333333'
+            border_width: 0
+            scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.select_source
+                  data:
+                    entity_id: ${media_player_entity}
+                    source: "${source_5_name}"
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "${source_5_label}"
+                  text_font: montserrat_18
+        - button:
+            id: md_src5
+            x: 796
+            y: 485
+            width: 164
+            height: 64
+            styles: st_btn
+            bg_color: '0x333333'
+            bg_grad_color: '0x333333'
+            border_width: 0
+            scrollable: false
+            pressed:
+              bg_color: '0x5A5A5A'
+              bg_grad_color: '0x5A5A5A'
+            checked:
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.select_source
+                  data:
+                    entity_id: ${media_player_entity}
+                    source: "${source_6_name}"
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "${source_6_label}"
+                  text_font: montserrat_18
     - id: pg_printer
       bg_color: ${c_bg}
       scrollable: false
@@ -6933,14 +6071,6 @@ text_sensor:
             state:
               checked: !lambda 'return x == "on";'
   - platform: homeassistant
-    id: grp_members
-    entity_id: ${media_player_entity}
-    internal: true
-    attribute: group_members
-    on_value:
-      then:
-        - script.execute: group_render
-  - platform: homeassistant
     id: mp_title
     entity_id: ${media_player_entity}
     internal: true
@@ -6949,6 +6079,14 @@ text_sensor:
       then:
         - script.execute: media_render
         - script.execute: source_render
+  - platform: homeassistant
+    id: mp_album
+    entity_id: ${media_player_entity}
+    internal: true
+    attribute: media_album_name
+    on_value:
+      then:
+        - script.execute: media_render
   - platform: homeassistant
     id: mp_artist
     entity_id: ${media_player_entity}
@@ -7358,76 +6496,6 @@ sensor:
     entity_id: ${other_3_entity}
     internal: true
     attribute: brightness
-  - platform: homeassistant
-    id: vol_kitchen
-    entity_id: ${speaker_kitchen_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_kitchen_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
-  - platform: homeassistant
-    id: vol_living
-    entity_id: ${speaker_living_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_living_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
-  - platform: homeassistant
-    id: vol_dining
-    entity_id: ${speaker_dining_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_dining_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
-  - platform: homeassistant
-    id: vol_office
-    entity_id: ${speaker_office_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_office_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
-  - platform: homeassistant
-    id: vol_bedroom
-    entity_id: ${speaker_bedroom_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_bedroom_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
-  - platform: homeassistant
-    id: vol_bathroom
-    entity_id: ${speaker_bathroom_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_bathroom_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
-  - platform: homeassistant
-    id: vol_patio
-    entity_id: ${speaker_patio_entity}
-    internal: true
-    attribute: volume_level
-    on_value:
-      then:
-        - lvgl.label.update:
-            id: sl_patio_lbl
-            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'
   - platform: homeassistant
     id: hm_vol_level
     entity_id: ${home_volume_entity}
