@@ -1,9 +1,13 @@
 # =============================================================================
-#  Z-Rated P4  -  audio for board V1.0 / V1.1 / V1.2
-#  NS4168 I2S class-D amps: LRCLK 21, BCLK 22, DOUT 23, amp enable 30 (active LOW)
+#  Z-Rated P4  -  audio for board V1.0 - V1.3
+#  Two NS4168 I2S amps: LRCLK 21, BCLK 22, DOUT 23, shared enable GPIO30
+#  (active LOW). R71 holds the amps off until firmware pulls GPIO30 low.
+#  The amps are enabled only while the I2S speaker is running.
 # =============================================================================
 substitutions:
   amp_inverted: "true"
+  amp_poll_interval: "50ms"     # how fast the amps follow the speaker
+  audio_sample_rate: "48000"
 
 i2s_audio:
   - id: i2s_out
@@ -13,11 +17,21 @@ i2s_audio:
 switch:
   - platform: gpio
     id: amp_enable
-    name: "Speaker Amp"
+    internal: true              # driven by the interval below, not by hand
     pin:
       number: GPIO30
       inverted: ${amp_inverted}
-    restore_mode: ALWAYS_ON
+    restore_mode: ALWAYS_OFF
+
+interval:
+  - interval: ${amp_poll_interval}
+    then:
+      - lambda: |-
+          const bool playing = id(spk_hw).is_running();
+          if (playing != id(amp_enable).state) {
+            if (playing) id(amp_enable).turn_on();
+            else id(amp_enable).turn_off();
+          }
 
 speaker:
   - platform: i2s_audio
@@ -26,7 +40,7 @@ speaker:
     i2s_dout_pin: GPIO23
     dac_type: external
     channel: mono
-    sample_rate: 48000
+    sample_rate: ${audio_sample_rate}
   # one hardware speaker, two sources: chimes and HA announcements
   - platform: mixer
     id: spk_mixer
