@@ -7080,7 +7080,6 @@ text_sensor:
     id: ch0
     entity_id: sensor.zrated_chart_1
     internal: true
-    attribute: points
     on_value:
       then:
         - script.execute: markets_render
@@ -7095,7 +7094,6 @@ text_sensor:
     id: ch1
     entity_id: sensor.zrated_chart_2
     internal: true
-    attribute: points
     on_value:
       then:
         - script.execute: markets_render
@@ -7110,7 +7108,6 @@ text_sensor:
     id: ch2
     entity_id: sensor.zrated_chart_3
     internal: true
-    attribute: points
     on_value:
       then:
         - script.execute: markets_render
@@ -7125,7 +7122,6 @@ text_sensor:
     id: ch3
     entity_id: sensor.zrated_chart_4
     internal: true
-    attribute: points
     on_value:
       then:
         - script.execute: markets_render
@@ -7140,7 +7136,6 @@ text_sensor:
     id: ch4
     entity_id: sensor.zrated_chart_5
     internal: true
-    attribute: points
     on_value:
       then:
         - script.execute: markets_render
