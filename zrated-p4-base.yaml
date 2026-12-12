@@ -3796,6 +3796,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3821,6 +3824,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3849,6 +3855,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3875,6 +3884,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3904,6 +3916,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3933,6 +3948,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3962,6 +3980,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -3991,6 +4012,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
@@ -4020,6 +4044,9 @@ lvgl:
               bg_color: '0x5A5A5A'
               bg_grad_color: '0x5A5A5A'
             checked:
+              bg_color: '0x333333'
+              bg_grad_color: '0x333333'
+              bg_opa: COVER
               border_color: ${c_gold}
               border_width: 2
               text_color: ${c_text}
