@@ -14,6 +14,9 @@
 # -----------------------------------------------------------------------------
 substitutions:
   ha_base_url: http://ha.7p.net
+  # Text font. LVGL's built-in fonts have no accented letters or curly quotes.
+  # Swap Regular for Medium if the thinner weight is hard to read.
+  ui_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Regular.ttf
   tz: America/New_York
   logo_file: custom/logo.bmp
   blank_art_file: custom/blank_album.bmp
@@ -29,6 +32,7 @@ substitutions:
   c_text: '0xFFFFFF'
   c_soft: '0xBBBBBB'
   c_dim: '0x999999'
+  c_off: '0x5F5F5F'            # inactive HVAC mode icon
   c_up: '0x4CAF50'
   c_down: '0xEF5350'
   media_player_entity: media_player.kitchen
@@ -50,7 +54,6 @@ substitutions:
   hvac_fan_switch: switch.thermostat_fan_speed
   outdoor_temp_entity: sensor.climate_outdoor_temperature
   supply_temp_entity: sensor.hvac_supply_water_temperature
-  dehumid_entity: humidifier.dehumidifier
   room_kitchen_group: light.kitchen_lights
   kitchen_1_entity: light.kitchen_ceiling
   kitchen_2_entity: light.kitchen_pendant
@@ -316,6 +319,129 @@ button:
 # FONTS AND IMAGES
 # -----------------------------------------------------------------------------
 font:
+  # Text fonts. GF_Latin_Core covers accents, curly quotes and dashes.
+  - file: ${ui_font_url}
+    id: f_14
+    size: 14
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_16
+    size: 16
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_18
+    size: 18
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_20
+    size: 20
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_24
+    size: 24
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_26
+    size: 26
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_28
+    size: 28
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_36
+    size: 36
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_40
+    size: 40
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_44
+    size: 44
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${ui_font_url}
+    id: f_48
+    size: 48
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_22
+    size: 22
+    bpp: 4
+    glyphs:
+      - "\U000F0156"
+      - "\U000F0210"
+      - "\U000F0290"
+      - "\U000F02C8"
+      - "\U000F02E3"
+      - "\U000F0335"
+      - "\U000F03E4"
+      - "\U000F040A"
+      - "\U000F04AD"
+      - "\U000F04AE"
+      - "\U000F04B9"
+      - "\U000F0590"
+      - "\U000F0591"
+      - "\U000F0592"
+      - "\U000F0593"
+      - "\U000F0594"
+      - "\U000F0595"
+      - "\U000F0596"
+      - "\U000F0597"
+      - "\U000F0598"
+      - "\U000F0599"
+      - "\U000F059D"
+      - "\U000F067E"
+      - "\U000F06B5"
+      - "\U000F075D"
+      - "\U000F075E"
+      - "\U000F0769"
+      - "\U000F08DD"
+      - "\U000F0A70"
+      - "\U000F0B8D"
+      - "\U000F0F48"
+      - "\U000F109E"
+      - "\U000F1798"
+      - "\U000F179B"
+      - "\U000F1817"
+      - "\U000F1819"
+      - "\U000F181C"
+      - "\U000F1A6B"
+      - "\U000F1A6C"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_28
+    size: 28
+    bpp: 4
+    glyphs:
+      - "\U000F0238"
+      - "\U000F0425"
+      - "\U000F0717"
+      - "\U000F075D"
+      - "\U000F075E"
+      - "\U000F1472"
+      - "\U000F1474"
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_20
     size: 20
@@ -331,6 +457,7 @@ font:
       - "\U000F0493"
       - "\U000F050F"
       - "\U000F0595"
+      - "\U000F075A"
       - "\U000F1253"
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_26
@@ -381,8 +508,12 @@ font:
     size: 36
     bpp: 4
     glyphs:
+      - "\U000F0140"
+      - "\U000F0143"
       - "\U000F03E4"
       - "\U000F040A"
+      - "\U000F04AD"
+      - "\U000F04AE"
       - "\U000F075D"
       - "\U000F075E"
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
@@ -669,15 +800,6 @@ script:
                       format: 'Forecast failed: %s'
                       args:
                         - error.c_str()
-  - id: deh_render
-    mode: restart
-    then:
-      - lambda: |-
-          char b[32];
-          std::string s = id(deh_state).state == "on" ? "On" : "Off";
-          if (std::isnan(id(deh_rh).state)) snprintf(b, sizeof(b), "%s", s.c_str());
-          else snprintf(b, sizeof(b), "%s - %.0f%%", s.c_str(), id(deh_rh).state);
-          lv_label_set_text(id(th_deh), b);
   - id: media_render
     mode: restart
     then:
@@ -705,7 +827,6 @@ script:
     then:
       - lambda: |-
           std::string s = id(mp_source).state;
-          lv_obj_t *h[] = {id(hm_src0), id(hm_src1), id(hm_src2)};
           lv_obj_t *m[] = {id(md_src0), id(md_src1), id(md_src2), id(md_src3), id(md_src4), id(md_src5)};
           const char *names[] = {"${source_1_name}", "${source_2_name}", "${source_3_name}", "${source_4_name}", "${source_5_name}", "${source_6_name}"};
           std::string title = id(mp_title).state;
@@ -714,7 +835,6 @@ script:
           for (int i = 0; i < 6; i++) {
             bool on = s == names[i] || (channel && title.find(labels[i]) != std::string::npos);
             if (on) lv_obj_add_state(m[i], LV_STATE_CHECKED); else lv_obj_remove_state(m[i], LV_STATE_CHECKED);
-            if (i < 3) { if (on) lv_obj_add_state(h[i], LV_STATE_CHECKED); else lv_obj_remove_state(h[i], LV_STATE_CHECKED); }
           }
   - id: printer_render
     mode: restart
@@ -973,7 +1093,7 @@ lvgl:
   byte_order: little_endian
   color_depth: 16
   log_level: WARN
-  text_font: montserrat_16
+  text_font: f_16
   text_color: ${c_soft}
   bg_color: ${c_bg}
   on_idle:
@@ -1017,6 +1137,14 @@ lvgl:
       border_width: 1
       radius: 10
       text_color: ${c_text}
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_icon
+      bg_opa: 0%
+      border_width: 0
+      radius: 10
+      text_color: ${c_soft}
       pad_all: 0
       shadow_width: 0
       outline_width: 0
@@ -1067,14 +1195,14 @@ lvgl:
                 x: 14
                 y: 4
                 text: --:--
-                text_font: montserrat_24
+                text_font: f_24
                 text_color: ${c_text}
             - label:
                 id: lbl_date
                 x: 14
                 y: 34
                 text: ''
-                text_font: montserrat_14
+                text_font: f_14
                 text_color: ${c_dim}
             - button:
                 id: tab_home
@@ -1105,7 +1233,7 @@ lvgl:
                       text_font: mdi_20
                   - label:
                       text: Home
-                      text_font: montserrat_16
+                      text_font: f_16
             - button:
                 id: tab_media
                 x: 298
@@ -1135,7 +1263,7 @@ lvgl:
                       text_font: mdi_20
                   - label:
                       text: Media
-                      text_font: montserrat_16
+                      text_font: f_16
             - button:
                 id: tab_printer
                 x: 444
@@ -1165,7 +1293,7 @@ lvgl:
                       text_font: mdi_20
                   - label:
                       text: Printer
-                      text_font: montserrat_16
+                      text_font: f_16
             - button:
                 id: tab_markets
                 x: 590
@@ -1195,7 +1323,7 @@ lvgl:
                       text_font: mdi_20
                   - label:
                       text: Markets
-                      text_font: montserrat_16
+                      text_font: f_16
             - button:
                 id: tab_settings
                 x: 736
@@ -1225,7 +1353,7 @@ lvgl:
                       text_font: mdi_20
                   - label:
                       text: Settings
-                      text_font: montserrat_16
+                      text_font: f_16
             - obj:
                 x: 886
                 y: 0
@@ -1251,7 +1379,7 @@ lvgl:
                   - label:
                       id: lbl_amps
                       text: -- A
-                      text_font: montserrat_16
+                      text_font: f_16
                       text_color: ${c_text}
       - obj:
           id: ov_light
@@ -1281,7 +1409,7 @@ lvgl:
                       x: 20
                       y: 16
                       text: ''
-                      text_font: montserrat_20
+                      text_font: f_20
                       text_color: ${c_text}
                   - button:
                       x: 434
@@ -1312,7 +1440,7 @@ lvgl:
                       x: 20
                       y: 62
                       text: ''
-                      text_font: montserrat_16
+                      text_font: f_16
                       text_color: ${c_soft}
                   - slider:
                       id: lp_slider
@@ -1369,7 +1497,7 @@ lvgl:
                       x: 20
                       y: 16
                       text: ''
-                      text_font: montserrat_20
+                      text_font: f_20
                       text_color: ${c_text}
                   - button:
                       x: 434
@@ -1399,7 +1527,7 @@ lvgl:
                       x: 20
                       y: 62
                       text: Light
-                      text_font: montserrat_16
+                      text_font: f_16
                       text_color: ${c_soft}
                   - slider:
                       id: fp_slider
@@ -1428,7 +1556,7 @@ lvgl:
                       x: 20
                       y: 176
                       text: Fan speed
-                      text_font: montserrat_16
+                      text_font: f_16
                       text_color: ${c_soft}
                   - button:
                       id: fp_s0
@@ -1582,7 +1710,7 @@ lvgl:
                       x: 20
                       y: 16
                       text: ''
-                      text_font: montserrat_20
+                      text_font: f_20
                       text_color: ${c_text}
                   - button:
                       x: 434
@@ -1644,7 +1772,7 @@ lvgl:
                             text_font: mdi_52
                         - label:
                             text: Open
-                            text_font: montserrat_16
+                            text_font: f_16
                   - button:
                       x: 176
                       y: 70
@@ -1681,7 +1809,7 @@ lvgl:
                             text_font: mdi_52
                         - label:
                             text: Stop
-                            text_font: montserrat_16
+                            text_font: f_16
                   - button:
                       x: 332
                       y: 70
@@ -1718,7 +1846,7 @@ lvgl:
                             text_font: mdi_52
                         - label:
                             text: Close
-                            text_font: montserrat_16
+                            text_font: f_16
       - obj:
           id: ov_alert
           x: 0
@@ -1754,7 +1882,7 @@ lvgl:
                       id: al_title
                       y: 90
                       text: ''
-                      text_font: montserrat_26
+                      text_font: f_26
                       text_color: ${c_text}
                       align: TOP_MID
                       long_mode: DOT
@@ -1764,7 +1892,7 @@ lvgl:
                       id: al_msg
                       y: 134
                       text: ''
-                      text_font: montserrat_20
+                      text_font: f_20
                       text_color: ${c_soft}
                       align: TOP_MID
                       long_mode: WRAP
@@ -1793,7 +1921,7 @@ lvgl:
                         - label:
                             align: CENTER
                             text: Dismiss
-                            text_font: montserrat_18
+                            text_font: f_18
       - obj:
           id: ov_shield
           x: 0
@@ -1846,7 +1974,7 @@ lvgl:
                   x: 38
                   y: 10
                   text: WEATHER
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
@@ -1861,21 +1989,21 @@ lvgl:
                   x: 78
                   y: 36
                   text: --°
-                  text_font: montserrat_40
+                  text_font: f_40
                   text_color: ${c_text}
               - label:
                   id: wx_cond
                   x: 80
                   y: 82
                   text: --
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_soft}
               - label:
                   id: wx_stats
                   x: -14
                   y: 38
                   text: --
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_soft}
                   align: TOP_RIGHT
                   text_align: RIGHT
@@ -1899,7 +2027,7 @@ lvgl:
                         id: fc_day0
                         y: 2
                         text: --
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
                     - label:
@@ -1913,14 +2041,14 @@ lvgl:
                         id: fc_hi0
                         y: 58
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: TOP_MID
                     - label:
                         id: fc_lo0
                         y: 82
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
               - obj:
@@ -1935,7 +2063,7 @@ lvgl:
                         id: fc_day1
                         y: 2
                         text: --
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
                     - label:
@@ -1949,14 +2077,14 @@ lvgl:
                         id: fc_hi1
                         y: 58
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: TOP_MID
                     - label:
                         id: fc_lo1
                         y: 82
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
               - obj:
@@ -1971,7 +2099,7 @@ lvgl:
                         id: fc_day2
                         y: 2
                         text: --
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
                     - label:
@@ -1985,14 +2113,14 @@ lvgl:
                         id: fc_hi2
                         y: 58
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: TOP_MID
                     - label:
                         id: fc_lo2
                         y: 82
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
               - obj:
@@ -2007,7 +2135,7 @@ lvgl:
                         id: fc_day3
                         y: 2
                         text: --
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
                     - label:
@@ -2021,14 +2149,14 @@ lvgl:
                         id: fc_hi3
                         y: 58
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: TOP_MID
                     - label:
                         id: fc_lo3
                         y: 82
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
               - obj:
@@ -2043,7 +2171,7 @@ lvgl:
                         id: fc_day4
                         y: 2
                         text: --
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
                     - label:
@@ -2057,14 +2185,14 @@ lvgl:
                         id: fc_hi4
                         y: 58
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: TOP_MID
                     - label:
                         id: fc_lo4
                         y: 82
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         align: TOP_MID
         - obj:
@@ -2078,7 +2206,7 @@ lvgl:
               - label:
                   x: 12
                   y: 8
-                  text: 󰔏
+                  text: "\U000F050F"
                   text_font: mdi_20
                   text_color: ${c_dim}
               - label:
@@ -2086,19 +2214,19 @@ lvgl:
                   x: 38
                   y: 10
                   text: THERMOSTAT
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
                   x: 14
-                  y: 42
+                  y: 67
                   text: Inside
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 76
-                  y: 38
-                  width: 100
+                  y: 62
+                  width: 112
                   height: 28
                   styles: st_plain
                   scrollable: false
@@ -2106,26 +2234,19 @@ lvgl:
                     - label:
                         id: th_in
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_18
                         text_color: ${c_text}
                         align: RIGHT_MID
-              - obj:
-                  x: 12
-                  y: 68
-                  width: 168
-                  height: 1
-                  styles: st_rule
-                  scrollable: false
               - label:
                   x: 14
-                  y: 80
+                  y: 111
                   text: Outside
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 76
-                  y: 76
-                  width: 100
+                  y: 106
+                  width: 112
                   height: 28
                   styles: st_plain
                   scrollable: false
@@ -2133,26 +2254,19 @@ lvgl:
                     - label:
                         id: th_out
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_18
                         text_color: ${c_text}
                         align: RIGHT_MID
-              - obj:
-                  x: 12
-                  y: 106
-                  width: 168
-                  height: 1
-                  styles: st_rule
-                  scrollable: false
               - label:
                   x: 14
-                  y: 118
+                  y: 155
                   text: Supply
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 76
-                  y: 114
-                  width: 100
+                  y: 150
+                  width: 112
                   height: 28
                   styles: st_plain
                   scrollable: false
@@ -2160,60 +2274,19 @@ lvgl:
                     - label:
                         id: th_sup
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_18
                         text_color: ${c_text}
                         align: RIGHT_MID
-              - obj:
-                  x: 12
-                  y: 144
-                  width: 168
-                  height: 1
-                  styles: st_rule
-                  scrollable: false
-              - label:
-                  x: 14
-                  y: 156
-                  text: Dehumid
-                  text_font: montserrat_14
-                  text_color: ${c_dim}
-              - obj:
-                  x: 76
-                  y: 152
-                  width: 100
-                  height: 28
-                  styles: st_plain
-                  scrollable: false
-                  widgets:
-                    - label:
-                        id: th_deh
-                        text: --
-                        text_font: montserrat_16
-                        text_color: ${c_text}
-                        align: RIGHT_MID
-              - obj:
-                  x: 12
-                  y: 182
-                  width: 168
-                  height: 1
-                  styles: st_rule
-                  scrollable: false
               - button:
-                  x: 194
-                  y: 34
-                  width: 110
-                  height: 54
-                  styles: st_btn
+                  x: 222
+                  y: 46
+                  width: 72
+                  height: 48
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - lambda: float t = id(th_target); if (std::isnan(t)) return; t += ${climate_step}; if (t > ${climate_max}) t = ${climate_max}; if (t < ${climate_min}) t = ${climate_min}; id(th_target) = t;
                     - script.execute: th_show
@@ -2221,39 +2294,32 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: 󰅃
-                        text_font: mdi_52
+                        text: "\U000F0143"
+                        text_font: mdi_36
               - obj:
-                  x: 194
+                  x: 210
                   y: 94
-                  width: 110
-                  height: 58
+                  width: 96
+                  height: 52
                   styles: st_plain
                   scrollable: false
                   widgets:
                     - label:
                         id: th_sp
                         text: --
-                        text_font: montserrat_44
+                        text_font: f_36
                         text_color: ${c_text}
                         align: CENTER
               - button:
-                  x: 194
-                  y: 158
-                  width: 110
-                  height: 54
-                  styles: st_btn
+                  x: 222
+                  y: 146
+                  width: 72
+                  height: 48
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - lambda: float t = id(th_target); if (std::isnan(t)) return; t += -${climate_step}; if (t > ${climate_max}) t = ${climate_max}; if (t < ${climate_min}) t = ${climate_min}; id(th_target) = t;
                     - script.execute: th_show
@@ -2261,26 +2327,31 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: 󰅀
-                        text_font: mdi_52
+                        text: "\U000F0140"
+                        text_font: mdi_36
+              - obj:
+                  x: 12
+                  y: 212
+                  width: 294
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: th_off
-                  x: 10
-                  y: 222
-                  width: 70
-                  height: 54
-                  styles: st_btn
+                  x: 12
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
                   scrollable: false
+                  text_color: ${c_off}
+                  checked:
+                    text_color: ${c_text}
+                    bg_opa: 0%
+                    border_width: 0
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: climate.set_hvac_mode
@@ -2290,26 +2361,24 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: 'OFF'
-                        text_font: montserrat_16
+                        text: "\U000F0425"
+                        text_font: mdi_28
               - button:
                   id: th_heat
-                  x: 85
-                  y: 222
-                  width: 70
-                  height: 54
-                  styles: st_btn
+                  x: 89
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
                   scrollable: false
+                  text_color: ${c_off}
+                  checked:
+                    text_color: ${c_text}
+                    bg_opa: 0%
+                    border_width: 0
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: climate.set_hvac_mode
@@ -2319,26 +2388,24 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: HEAT
-                        text_font: montserrat_16
+                        text: "\U000F0238"
+                        text_font: mdi_28
               - button:
                   id: th_cool
-                  x: 160
-                  y: 222
-                  width: 70
-                  height: 54
-                  styles: st_btn
+                  x: 165
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
                   scrollable: false
+                  text_color: ${c_off}
+                  checked:
+                    text_color: ${c_text}
+                    bg_opa: 0%
+                    border_width: 0
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: climate.set_hvac_mode
@@ -2348,32 +2415,18 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: COOL
-                        text_font: montserrat_16
+                        text: "\U000F0717"
+                        text_font: mdi_28
               - button:
-                  x: 235
-                  y: 222
-                  width: 71
-                  height: 54
-                  styles: st_btn
+                  x: 242
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  layout:
-                    type: flex
-                    flex_flow: COLUMN
-                    flex_align_main: CENTER
-                    flex_align_cross: CENTER
-                    flex_align_track: CENTER
-                    pad_row: 4
                   on_click:
                     - homeassistant.action:
                         action: switch.toggle
@@ -2381,12 +2434,10 @@ lvgl:
                           entity_id: ${hvac_fan_switch}
                   widgets:
                     - label:
-                        text: 󰈐
-                        text_font: mdi_20
-                    - label:
                         id: th_fan
-                        text: --
-                        text_font: montserrat_14
+                        align: CENTER
+                        text: "\U000F1472"
+                        text_font: mdi_28
         - obj:
             x: 334
             y: 64
@@ -2405,7 +2456,7 @@ lvgl:
                   x: 38
                   y: 10
                   text: LIGHTS
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - button:
@@ -2428,7 +2479,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -2444,11 +2495,11 @@ lvgl:
                     - label:
                         id: grp_kitchen_ico
                         text: 󰊐
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Kitchen
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_kitchen_0
@@ -2481,13 +2532,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞛
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_kitchen_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Ceiling
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_kitchen_1
                   x: 228
@@ -2519,13 +2570,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰝩
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_kitchen_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Pendant
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_kitchen_2
                   x: 295
@@ -2551,13 +2602,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱠜
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_kitchen_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Counter
-                        text_font: montserrat_14
+                        text_font: f_14
               - obj:
                   x: 8
                   y: 100
@@ -2585,7 +2636,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -2601,11 +2652,11 @@ lvgl:
                     - label:
                         id: grp_living_ico
                         text: 󰒹
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Living
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_living_0
@@ -2638,13 +2689,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞛
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_living_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Ceiling
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_living_1
                   x: 228
@@ -2676,13 +2727,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰝩
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_living_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Pendant
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_living_2
                   x: 295
@@ -2714,13 +2765,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰣝
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_living_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Lamp
-                        text_font: montserrat_14
+                        text_font: f_14
               - obj:
                   x: 8
                   y: 170
@@ -2748,7 +2799,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -2764,11 +2815,11 @@ lvgl:
                     - label:
                         id: grp_dining_ico
                         text: 󰩰
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Dining
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_dining_0
@@ -2801,13 +2852,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞛
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_dining_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Ceiling
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_dining_1
                   x: 228
@@ -2840,13 +2891,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞘
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_dining_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Fan
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_dining_2
                   x: 295
@@ -2877,13 +2928,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱩫
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_dining_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Shade
-                        text_font: montserrat_14
+                        text_font: f_14
               - obj:
                   x: 8
                   y: 240
@@ -2911,7 +2962,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -2927,11 +2978,11 @@ lvgl:
                     - label:
                         id: grp_office_ico
                         text: 󰽈
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Office
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_office_0
@@ -2964,13 +3015,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰚵
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_office_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Lamp
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_office_1
                   x: 228
@@ -3003,13 +3054,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞘
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_office_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Fan
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_office_2
                   x: 295
@@ -3040,13 +3091,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱩫
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_office_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Shade
-                        text_font: montserrat_14
+                        text_font: f_14
               - obj:
                   x: 8
                   y: 310
@@ -3074,7 +3125,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -3090,11 +3141,11 @@ lvgl:
                     - label:
                         id: grp_bedroom_ico
                         text: 󰋣
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Bedroom
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_bedroom_0
@@ -3127,13 +3178,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰚵
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_bedroom_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Lamp
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_bedroom_1
                   x: 228
@@ -3166,13 +3217,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞘
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_bedroom_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Fan
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_bedroom_2
                   x: 295
@@ -3203,13 +3254,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱩫
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_bedroom_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Shade
-                        text_font: montserrat_14
+                        text_font: f_14
               - obj:
                   x: 8
                   y: 380
@@ -3237,7 +3288,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -3253,11 +3304,11 @@ lvgl:
                     - label:
                         id: grp_bathroom_ico
                         text: 󱠙
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Bath
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_bathroom_0
@@ -3290,13 +3341,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱞛
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_bathroom_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Vanity
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_bathroom_1
                   x: 228
@@ -3322,13 +3373,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰚵
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_bathroom_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Boys
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_bathroom_2
                   x: 295
@@ -3354,13 +3405,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰈐
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_bathroom_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Fan
-                        text_font: montserrat_14
+                        text_font: f_14
               - obj:
                   x: 8
                   y: 450
@@ -3388,7 +3439,7 @@ lvgl:
                     pad_column: 8
                   checked:
                     bg_opa: 0%
-                    border_opa: 100%
+                    border_opa: 0%
                   on_short_click:
                     - homeassistant.action:
                         action: light.toggle
@@ -3404,11 +3455,11 @@ lvgl:
                     - label:
                         id: grp_other_ico
                         text: 󰮍
-                        text_font: mdi_26
+                        text_font: mdi_22
                         text_color: ${c_dim}
                     - label:
                         text: Other
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
               - button:
                   id: c_other_0
@@ -3435,13 +3486,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱂞
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_other_0_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Hallway
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_other_1
                   x: 228
@@ -3467,13 +3518,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󰋈
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_other_1_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Closet
-                        text_font: montserrat_14
+                        text_font: f_14
               - button:
                   id: c_other_2
                   x: 295
@@ -3505,13 +3556,13 @@ lvgl:
                         align: TOP_MID
                         y: 7
                         text: 󱠗
-                        text_font: mdi_26
+                        text_font: mdi_22
                         id: c_other_2_ico
                     - label:
                         align: BOTTOM_MID
                         y: -6
                         text: Patio
-                        text_font: montserrat_14
+                        text_font: f_14
         - obj:
             x: 708
             y: 64
@@ -3520,52 +3571,58 @@ lvgl:
             styles: st_card
             scrollable: false
             widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: "\U000F075A"
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: MEDIA
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
               - image:
                   id: img_home_art
                   x: 28
-                  y: 10
+                  y: 44
                   width: 250
                   height: 250
                   src: art_blank
               - label:
                   id: hm_title
                   x: 10
-                  y: 266
+                  y: 308
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
                   width: 286
-                  height: 48
+                  height: 26
                   long_mode: DOT
                   text_align: CENTER
               - label:
                   id: hm_state
                   x: 10
-                  y: 318
+                  y: 340
                   text: ''
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   width: 286
                   height: 18
                   long_mode: DOT
                   text_align: CENTER
               - button:
-                  x: 10
-                  y: 346
-                  width: 74
-                  height: 52
-                  styles: st_btn
+                  x: 30
+                  y: 378
+                  width: 64
+                  height: 56
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_previous_track
@@ -3574,25 +3631,19 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: 󰒮
-                        text_font: mdi_26
+                        text: "\U000F04AE"
+                        text_font: mdi_36
               - button:
-                  x: 90
-                  y: 346
-                  width: 126
-                  height: 52
-                  styles: st_btn
+                  x: 114
+                  y: 374
+                  width: 80
+                  height: 64
+                  styles: st_icon
                   scrollable: false
+                  text_color: ${c_text}
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_play_pause
@@ -3600,27 +3651,20 @@ lvgl:
                           entity_id: ${media_player_entity}
                   widgets:
                     - label:
-                        align: CENTER
-                        text: 󰐊
-                        text_font: mdi_26
                         id: hm_play
+                        align: CENTER
+                        text: "\U000F040A"
+                        text_font: mdi_52
               - button:
-                  x: 222
-                  y: 346
-                  width: 74
-                  height: 52
-                  styles: st_btn
+                  x: 214
+                  y: 378
+                  width: 64
+                  height: 56
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: media_player.media_next_track
@@ -3629,37 +3673,37 @@ lvgl:
                   widgets:
                     - label:
                         align: CENTER
-                        text: 󰒭
-                        text_font: mdi_26
+                        text: "\U000F04AD"
+                        text_font: mdi_36
+              - obj:
+                  x: 12
+                  y: 455
+                  width: 282
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
-                  x: 10
-                  y: 408
-                  width: 92
+                  x: 30
+                  y: 470
+                  width: 64
                   height: 48
-                  styles: st_btn
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: ${script_volume_down}
                   widgets:
                     - label:
                         align: CENTER
-                        text: 󰝞
-                        text_font: mdi_26
+                        text: "\U000F075E"
+                        text_font: mdi_28
               - obj:
-                  x: 106
-                  y: 408
-                  width: 94
+                  x: 114
+                  y: 470
+                  width: 80
                   height: 48
                   styles: st_plain
                   scrollable: false
@@ -3667,121 +3711,27 @@ lvgl:
                     - label:
                         id: hm_vol_lbl
                         text: --
-                        text_font: montserrat_16
-                        text_color: ${c_soft}
+                        text_font: f_18
+                        text_color: ${c_text}
                         align: CENTER
               - button:
-                  x: 204
-                  y: 408
-                  width: 92
+                  x: 214
+                  y: 470
+                  width: 64
                   height: 48
-                  styles: st_btn
+                  styles: st_icon
                   scrollable: false
                   pressed:
                     bg_color: '0x4A4A4A'
                     bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
                   on_click:
                     - homeassistant.action:
                         action: ${script_volume_up}
                   widgets:
                     - label:
                         align: CENTER
-                        text: 󰝝
-                        text_font: mdi_26
-              - button:
-                  id: hm_src0
-                  x: 10
-                  y: 466
-                  width: 92
-                  height: 50
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_1_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_1_label}
-                        text_font: montserrat_16
-              - button:
-                  id: hm_src1
-                  x: 107
-                  y: 466
-                  width: 92
-                  height: 50
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_2_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_2_label}
-                        text_font: montserrat_16
-              - button:
-                  id: hm_src2
-                  x: 204
-                  y: 466
-                  width: 92
-                  height: 50
-                  styles: st_btn
-                  scrollable: false
-                  pressed:
-                    bg_color: '0x4A4A4A'
-                    bg_opa: COVER
-                  checked:
-                    bg_color: ${c_btn_top}
-                    bg_grad_color: ${c_btn_bot}
-                    bg_opa: COVER
-                    border_color: ${c_gold}
-                    border_width: 2
-                    text_color: ${c_text}
-                  on_click:
-                    - homeassistant.action:
-                        action: media_player.select_source
-                        data:
-                          entity_id: ${media_player_entity}
-                          source: ${source_3_name}
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: ${source_3_label}
-                        text_font: montserrat_16
+                        text: "\U000F075D"
+                        text_font: mdi_28
     - id: pg_media
       bg_color: ${c_bg}
       scrollable: false
@@ -3806,7 +3756,7 @@ lvgl:
             width: 600
             height: 52
             text: --
-            text_font: montserrat_44
+            text_font: f_44
             text_color: ${c_gold}
             text_align: RIGHT
             long_mode: DOT
@@ -3817,7 +3767,7 @@ lvgl:
             width: 600
             height: 32
             text: ''
-            text_font: montserrat_28
+            text_font: f_28
             text_color: ${c_gold}
             text_align: RIGHT
             long_mode: DOT
@@ -3828,7 +3778,7 @@ lvgl:
             width: 600
             height: 32
             text: ''
-            text_font: montserrat_28
+            text_font: f_28
             text_color: ${c_gold}
             text_align: RIGHT
             long_mode: DOT
@@ -3938,7 +3888,7 @@ lvgl:
               - label:
                   align: CENTER
                   text: "${source_1_label}"
-                  text_font: montserrat_18
+                  text_font: f_18
         - button:
             id: md_src1
             x: 620
@@ -3967,7 +3917,7 @@ lvgl:
               - label:
                   align: CENTER
                   text: "${source_2_label}"
-                  text_font: montserrat_18
+                  text_font: f_18
         - button:
             id: md_src2
             x: 796
@@ -3996,7 +3946,7 @@ lvgl:
               - label:
                   align: CENTER
                   text: "${source_3_label}"
-                  text_font: montserrat_18
+                  text_font: f_18
         - button:
             id: md_src3
             x: 444
@@ -4025,7 +3975,7 @@ lvgl:
               - label:
                   align: CENTER
                   text: "${source_4_label}"
-                  text_font: montserrat_18
+                  text_font: f_18
         - button:
             id: md_src4
             x: 620
@@ -4054,7 +4004,7 @@ lvgl:
               - label:
                   align: CENTER
                   text: "${source_5_label}"
-                  text_font: montserrat_18
+                  text_font: f_18
         - button:
             id: md_src5
             x: 796
@@ -4083,7 +4033,7 @@ lvgl:
               - label:
                   align: CENTER
                   text: "${source_6_label}"
-                  text_font: montserrat_18
+                  text_font: f_18
     - id: pg_printer
       bg_color: ${c_bg}
       scrollable: false
@@ -4112,7 +4062,7 @@ lvgl:
                   x: 38
                   y: 10
                   text: P1P
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - obj:
@@ -4142,7 +4092,7 @@ lvgl:
                   x: 16
                   y: 388
                   text: --
-                  text_font: montserrat_18
+                  text_font: f_18
                   text_color: ${c_text}
                   long_mode: DOT
                   width: 500
@@ -4151,7 +4101,7 @@ lvgl:
                   x: -18
                   y: 388
                   text: ''
-                  text_font: montserrat_18
+                  text_font: f_18
                   text_color: ${c_gold}
                   align: TOP_RIGHT
               - bar:
@@ -4171,53 +4121,53 @@ lvgl:
                   x: 16
                   y: 460
                   text: Layer
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: pr_layer
                   x: 16
                   y: 480
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 170
                   y: 460
                   text: Remaining
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: pr_left
                   x: 170
                   y: 480
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 324
                   y: 460
                   text: Done at
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: pr_end
                   x: 324
                   y: 480
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 470
                   y: 460
                   text: Stage
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: pr_stage
                   x: 470
                   y: 480
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
         - obj:
             x: 652
@@ -4237,34 +4187,34 @@ lvgl:
                   x: 38
                   y: 10
                   text: TEMPERATURES
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
                   x: 14
                   y: 34
                   text: Nozzle / target
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: pr_noz
                   x: 14
                   y: 54
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 190
                   y: 34
                   text: Bed / target
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: pr_bed
                   x: 190
                   y: 54
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
         - obj:
             x: 652
@@ -4284,14 +4234,14 @@ lvgl:
                   x: 38
                   y: 10
                   text: PRINTER
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
                   x: 14
                   y: 40
                   text: Filament
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 130
@@ -4304,7 +4254,7 @@ lvgl:
                     - label:
                         id: pr_fil
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: RIGHT_MID
                         long_mode: DOT
@@ -4319,7 +4269,7 @@ lvgl:
                   x: 14
                   y: 82
                   text: Nozzle
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 130
@@ -4332,7 +4282,7 @@ lvgl:
                     - label:
                         id: pr_nozinfo
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: RIGHT_MID
                         long_mode: DOT
@@ -4347,7 +4297,7 @@ lvgl:
                   x: 14
                   y: 124
                   text: Speed
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 130
@@ -4360,7 +4310,7 @@ lvgl:
                     - label:
                         id: pr_speed
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: RIGHT_MID
                         long_mode: DOT
@@ -4375,7 +4325,7 @@ lvgl:
                   x: 14
                   y: 166
                   text: Part / aux fan
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 130
@@ -4388,7 +4338,7 @@ lvgl:
                     - label:
                         id: pr_fans
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: RIGHT_MID
                         long_mode: DOT
@@ -4403,7 +4353,7 @@ lvgl:
                   x: 14
                   y: 208
                   text: Total hours
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 130
@@ -4416,7 +4366,7 @@ lvgl:
                     - label:
                         id: pr_hours
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: RIGHT_MID
                         long_mode: DOT
@@ -4431,7 +4381,7 @@ lvgl:
                   x: 14
                   y: 250
                   text: Errors
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - obj:
                   x: 130
@@ -4444,7 +4394,7 @@ lvgl:
                     - label:
                         id: pr_err
                         text: --
-                        text_font: montserrat_16
+                        text_font: f_16
                         text_color: ${c_text}
                         align: RIGHT_MID
                         long_mode: DOT
@@ -4491,7 +4441,7 @@ lvgl:
                   text_font: mdi_26
               - label:
                   text: Chamber light
-                  text_font: montserrat_18
+                  text_font: f_18
     - id: pg_markets
       bg_color: ${c_bg}
       scrollable: false
@@ -4520,7 +4470,7 @@ lvgl:
                   x: 38
                   y: 10
                   text: WATCHLIST
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - button:
@@ -4550,14 +4500,14 @@ lvgl:
                         x: 12
                         y: 18
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                     - label:
                         id: mk0_name
                         x: 12
                         y: 56
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         long_mode: DOT
                         width: 170
@@ -4589,7 +4539,7 @@ lvgl:
                         x: 210
                         y: 54
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                     - obj:
                         x: 290
@@ -4602,7 +4552,7 @@ lvgl:
                           - label:
                               id: mk0_hi
                               text: ''
-                              text_font: montserrat_14
+                              text_font: f_14
                               text_color: ${c_dim}
                               align: RIGHT_MID
                     - label:
@@ -4610,7 +4560,7 @@ lvgl:
                         x: -14
                         y: 16
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                         align: TOP_RIGHT
                     - label:
@@ -4618,7 +4568,7 @@ lvgl:
                         x: -14
                         y: 56
                         text: ''
-                        text_font: montserrat_16
+                        text_font: f_16
                         align: TOP_RIGHT
               - button:
                   id: mk1
@@ -4647,14 +4597,14 @@ lvgl:
                         x: 12
                         y: 18
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                     - label:
                         id: mk1_name
                         x: 12
                         y: 56
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         long_mode: DOT
                         width: 170
@@ -4686,7 +4636,7 @@ lvgl:
                         x: 210
                         y: 54
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                     - obj:
                         x: 290
@@ -4699,7 +4649,7 @@ lvgl:
                           - label:
                               id: mk1_hi
                               text: ''
-                              text_font: montserrat_14
+                              text_font: f_14
                               text_color: ${c_dim}
                               align: RIGHT_MID
                     - label:
@@ -4707,7 +4657,7 @@ lvgl:
                         x: -14
                         y: 16
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                         align: TOP_RIGHT
                     - label:
@@ -4715,7 +4665,7 @@ lvgl:
                         x: -14
                         y: 56
                         text: ''
-                        text_font: montserrat_16
+                        text_font: f_16
                         align: TOP_RIGHT
               - button:
                   id: mk2
@@ -4744,14 +4694,14 @@ lvgl:
                         x: 12
                         y: 18
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                     - label:
                         id: mk2_name
                         x: 12
                         y: 56
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         long_mode: DOT
                         width: 170
@@ -4783,7 +4733,7 @@ lvgl:
                         x: 210
                         y: 54
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                     - obj:
                         x: 290
@@ -4796,7 +4746,7 @@ lvgl:
                           - label:
                               id: mk2_hi
                               text: ''
-                              text_font: montserrat_14
+                              text_font: f_14
                               text_color: ${c_dim}
                               align: RIGHT_MID
                     - label:
@@ -4804,7 +4754,7 @@ lvgl:
                         x: -14
                         y: 16
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                         align: TOP_RIGHT
                     - label:
@@ -4812,7 +4762,7 @@ lvgl:
                         x: -14
                         y: 56
                         text: ''
-                        text_font: montserrat_16
+                        text_font: f_16
                         align: TOP_RIGHT
               - button:
                   id: mk3
@@ -4841,14 +4791,14 @@ lvgl:
                         x: 12
                         y: 18
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                     - label:
                         id: mk3_name
                         x: 12
                         y: 56
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         long_mode: DOT
                         width: 170
@@ -4880,7 +4830,7 @@ lvgl:
                         x: 210
                         y: 54
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                     - obj:
                         x: 290
@@ -4893,7 +4843,7 @@ lvgl:
                           - label:
                               id: mk3_hi
                               text: ''
-                              text_font: montserrat_14
+                              text_font: f_14
                               text_color: ${c_dim}
                               align: RIGHT_MID
                     - label:
@@ -4901,7 +4851,7 @@ lvgl:
                         x: -14
                         y: 16
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                         align: TOP_RIGHT
                     - label:
@@ -4909,7 +4859,7 @@ lvgl:
                         x: -14
                         y: 56
                         text: ''
-                        text_font: montserrat_16
+                        text_font: f_16
                         align: TOP_RIGHT
               - button:
                   id: mk4
@@ -4938,14 +4888,14 @@ lvgl:
                         x: 12
                         y: 18
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                     - label:
                         id: mk4_name
                         x: 12
                         y: 56
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                         long_mode: DOT
                         width: 170
@@ -4977,7 +4927,7 @@ lvgl:
                         x: 210
                         y: 54
                         text: ''
-                        text_font: montserrat_14
+                        text_font: f_14
                         text_color: ${c_dim}
                     - obj:
                         x: 290
@@ -4990,7 +4940,7 @@ lvgl:
                           - label:
                               id: mk4_hi
                               text: ''
-                              text_font: montserrat_14
+                              text_font: f_14
                               text_color: ${c_dim}
                               align: RIGHT_MID
                     - label:
@@ -4998,7 +4948,7 @@ lvgl:
                         x: -14
                         y: 16
                         text: --
-                        text_font: montserrat_26
+                        text_font: f_26
                         text_color: ${c_text}
                         align: TOP_RIGHT
                     - label:
@@ -5006,7 +4956,7 @@ lvgl:
                         x: -14
                         y: 56
                         text: ''
-                        text_font: montserrat_16
+                        text_font: f_16
                         align: TOP_RIGHT
         - obj:
             x: 616
@@ -5027,7 +4977,7 @@ lvgl:
                   x: 38
                   y: 10
                   text: --
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
@@ -5035,14 +4985,14 @@ lvgl:
                   x: 14
                   y: 36
                   text: --
-                  text_font: montserrat_48
+                  text_font: f_48
                   text_color: ${c_text}
               - label:
                   id: md_chg
                   x: 16
                   y: 94
                   text: ''
-                  text_font: montserrat_20
+                  text_font: f_20
               - obj:
                   x: 14
                   y: 128
@@ -5074,60 +5024,60 @@ lvgl:
                   x: 16
                   y: 378
                   text: Open
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: md_open
                   x: 16
                   y: 398
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 204
                   y: 378
                   text: Prev close
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: md_prev
                   x: 204
                   y: 398
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 16
                   y: 428
                   text: High
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: md_high
                   x: 16
                   y: 448
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   x: 204
                   y: 428
                   text: Low
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
               - label:
                   id: md_low
                   x: 204
                   y: 448
                   text: --
-                  text_font: montserrat_20
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   id: md_upd
                   x: 16
                   y: 494
                   text: ''
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
     - id: pg_settings
       bg_color: ${c_bg}
@@ -5156,14 +5106,14 @@ lvgl:
                   x: 38
                   y: 10
                   text: DISPLAY
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
                   x: 14
                   y: 58
                   text: Brightness
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_text}
               - button:
                   x: 252
@@ -5190,7 +5140,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: '-'
-                        text_font: montserrat_26
+                        text_font: f_26
               - obj:
                   x: 322
                   y: 44
@@ -5202,7 +5152,7 @@ lvgl:
                     - label:
                         id: set_bright
                         text: --
-                        text_font: montserrat_18
+                        text_font: f_18
                         text_color: ${c_text}
                         align: CENTER
               - button:
@@ -5230,12 +5180,12 @@ lvgl:
                     - label:
                         align: CENTER
                         text: +
-                        text_font: montserrat_26
+                        text_font: f_26
               - label:
                   x: 14
                   y: 126
                   text: Dimmed level
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_text}
               - button:
                   x: 252
@@ -5262,7 +5212,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: '-'
-                        text_font: montserrat_26
+                        text_font: f_26
               - obj:
                   x: 322
                   y: 112
@@ -5274,7 +5224,7 @@ lvgl:
                     - label:
                         id: set_dimlvl
                         text: --
-                        text_font: montserrat_18
+                        text_font: f_18
                         text_color: ${c_text}
                         align: CENTER
               - button:
@@ -5302,12 +5252,12 @@ lvgl:
                     - label:
                         align: CENTER
                         text: +
-                        text_font: montserrat_26
+                        text_font: f_26
               - label:
                   x: 14
                   y: 194
                   text: Dim after (min)
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_text}
               - button:
                   x: 252
@@ -5334,7 +5284,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: '-'
-                        text_font: montserrat_26
+                        text_font: f_26
               - obj:
                   x: 322
                   y: 180
@@ -5346,7 +5296,7 @@ lvgl:
                     - label:
                         id: set_dim_to
                         text: --
-                        text_font: montserrat_18
+                        text_font: f_18
                         text_color: ${c_text}
                         align: CENTER
               - button:
@@ -5374,12 +5324,12 @@ lvgl:
                     - label:
                         align: CENTER
                         text: +
-                        text_font: montserrat_26
+                        text_font: f_26
               - label:
                   x: 14
                   y: 262
                   text: Backlight off after (min)
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_text}
               - button:
                   x: 252
@@ -5406,7 +5356,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: '-'
-                        text_font: montserrat_26
+                        text_font: f_26
               - obj:
                   x: 322
                   y: 248
@@ -5418,7 +5368,7 @@ lvgl:
                     - label:
                         id: set_off_to
                         text: --
-                        text_font: montserrat_18
+                        text_font: f_18
                         text_color: ${c_text}
                         align: CENTER
               - button:
@@ -5446,7 +5396,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: +
-                        text_font: montserrat_26
+                        text_font: f_26
         - obj:
             x: 516
             y: 64
@@ -5465,14 +5415,14 @@ lvgl:
                   x: 38
                   y: 10
                   text: SOUND
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
                   x: 14
                   y: 58
                   text: Alert volume
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_text}
               - button:
                   x: 252
@@ -5499,7 +5449,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: '-'
-                        text_font: montserrat_26
+                        text_font: f_26
               - obj:
                   x: 322
                   y: 44
@@ -5511,7 +5461,7 @@ lvgl:
                     - label:
                         id: set_alert
                         text: --
-                        text_font: montserrat_18
+                        text_font: f_18
                         text_color: ${c_text}
                         align: CENTER
               - button:
@@ -5539,12 +5489,12 @@ lvgl:
                     - label:
                         align: CENTER
                         text: +
-                        text_font: montserrat_26
+                        text_font: f_26
               - label:
                   x: 14
                   y: 126
                   text: Announcement volume
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_text}
               - button:
                   x: 252
@@ -5571,7 +5521,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: '-'
-                        text_font: montserrat_26
+                        text_font: f_26
               - obj:
                   x: 322
                   y: 112
@@ -5583,7 +5533,7 @@ lvgl:
                     - label:
                         id: set_announce
                         text: --
-                        text_font: montserrat_18
+                        text_font: f_18
                         text_color: ${c_text}
                         align: CENTER
               - button:
@@ -5611,7 +5561,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: +
-                        text_font: montserrat_26
+                        text_font: f_26
               - button:
                   x: 14
                   y: 196
@@ -5635,7 +5585,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: Test chime
-                        text_font: montserrat_16
+                        text_font: f_16
               - button:
                   x: 248
                   y: 196
@@ -5664,7 +5614,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: Test announcement
-                        text_font: montserrat_16
+                        text_font: f_16
         - obj:
             x: 516
             y: 352
@@ -5683,7 +5633,7 @@ lvgl:
                   x: 38
                   y: 10
                   text: DEVICE
-                  text_font: montserrat_14
+                  text_font: f_14
                   text_color: ${c_dim}
                   text_letter_space: 2
               - label:
@@ -5691,7 +5641,7 @@ lvgl:
                   x: 14
                   y: 40
                   text: --
-                  text_font: montserrat_16
+                  text_font: f_16
                   text_color: ${c_soft}
                   text_line_space: 8
               - button:
@@ -5717,7 +5667,7 @@ lvgl:
                     - label:
                         align: CENTER
                         text: Hold to restart
-                        text_font: montserrat_16
+                        text_font: f_16
 
 # -----------------------------------------------------------------------------
 # STATE FROM HOME ASSISTANT
@@ -5757,23 +5707,14 @@ text_sensor:
       then:
         - lvgl.label.update:
             id: th_title
-            text: !lambda 'std::string s = "THERMOSTAT - "; for (auto c : x) s += (char) toupper(c); return s;'
-  - platform: homeassistant
-    id: deh_state
-    entity_id: ${dehumid_entity}
-    internal: true
-    on_value:
-      then:
-        - script.execute: deh_render
+            text: !lambda 'std::string s = "THERMOSTAT \xC2\xB7 "; for (auto c : x) s += (char) toupper(c); return s;'
   - platform: homeassistant
     id: hvac_fan_state
     entity_id: ${hvac_fan_switch}
     internal: true
     on_value:
       then:
-        - lvgl.label.update:
-            id: th_fan
-            text: !lambda 'return std::string(x == "on" ? "High" : "Low");'
+        - lambda: 'lv_label_set_text(id(th_fan), x == "on" ? "\U000F1474" : "\U000F1472");'
   - platform: homeassistant
     id: st_grp_kitchen
     entity_id: ${room_kitchen_group}
@@ -6364,14 +6305,6 @@ sensor:
         - lvgl.label.update:
             id: th_sup
             text: !lambda 'char b[16]; if (std::isnan(x)) return std::string("--"); snprintf(b, sizeof(b), "%.1f\xC2\xB0", x); return std::string(b);'
-  - platform: homeassistant
-    id: deh_rh
-    entity_id: ${dehumid_entity}
-    internal: true
-    attribute: current_humidity
-    on_value:
-      then:
-        - script.execute: deh_render
   - platform: homeassistant
     id: br_grp_kitchen
     entity_id: ${room_kitchen_group}
