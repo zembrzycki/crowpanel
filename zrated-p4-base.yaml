@@ -2609,6 +2609,13 @@ lvgl:
                         y: -6
                         text: Counter
                         text_font: f_14
+              - obj:
+                  x: 8
+                  y: 100
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: grp_living
                   x: 6
@@ -2765,6 +2772,13 @@ lvgl:
                         y: -6
                         text: Lamp
                         text_font: f_14
+              - obj:
+                  x: 8
+                  y: 170
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: grp_dining
                   x: 6
@@ -2921,6 +2935,13 @@ lvgl:
                         y: -6
                         text: Shade
                         text_font: f_14
+              - obj:
+                  x: 8
+                  y: 240
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: grp_office
                   x: 6
@@ -3077,6 +3098,13 @@ lvgl:
                         y: -6
                         text: Shade
                         text_font: f_14
+              - obj:
+                  x: 8
+                  y: 310
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: grp_bedroom
                   x: 6
@@ -3233,6 +3261,13 @@ lvgl:
                         y: -6
                         text: Shade
                         text_font: f_14
+              - obj:
+                  x: 8
+                  y: 380
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: grp_bathroom
                   x: 6
@@ -3377,6 +3412,13 @@ lvgl:
                         y: -6
                         text: Fan
                         text_font: f_14
+              - obj:
+                  x: 8
+                  y: 450
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
               - button:
                   id: grp_other
                   x: 6
