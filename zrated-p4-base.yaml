@@ -3871,10 +3871,10 @@ lvgl:
                   text_font: mdi_36
         - button:
             id: md_src0
-            x: 444
-            y: 411
-            width: 164
-            height: 64
+            x: 600
+            y: 441
+            width: 112
+            height: 48
             styles: st_btn
             bg_color: '0x333333'
             bg_grad_color: '0x333333'
@@ -3903,10 +3903,10 @@ lvgl:
                   text_font: f_18
         - button:
             id: md_src1
-            x: 620
-            y: 411
-            width: 164
-            height: 64
+            x: 724
+            y: 441
+            width: 112
+            height: 48
             styles: st_btn
             bg_color: '0x333333'
             bg_grad_color: '0x333333'
@@ -3935,10 +3935,10 @@ lvgl:
                   text_font: f_18
         - button:
             id: md_src2
-            x: 796
-            y: 411
-            width: 164
-            height: 64
+            x: 848
+            y: 441
+            width: 112
+            height: 48
             styles: st_btn
             bg_color: '0x333333'
             bg_grad_color: '0x333333'
@@ -3967,10 +3967,10 @@ lvgl:
                   text_font: f_18
         - button:
             id: md_src3
-            x: 444
-            y: 485
-            width: 164
-            height: 64
+            x: 600
+            y: 501
+            width: 112
+            height: 48
             styles: st_btn
             bg_color: '0x333333'
             bg_grad_color: '0x333333'
@@ -3999,10 +3999,10 @@ lvgl:
                   text_font: f_18
         - button:
             id: md_src4
-            x: 620
-            y: 485
-            width: 164
-            height: 64
+            x: 724
+            y: 501
+            width: 112
+            height: 48
             styles: st_btn
             bg_color: '0x333333'
             bg_grad_color: '0x333333'
@@ -4031,10 +4031,10 @@ lvgl:
                   text_font: f_18
         - button:
             id: md_src5
-            x: 796
-            y: 485
-            width: 164
-            height: 64
+            x: 848
+            y: 501
+            width: 112
+            height: 48
             styles: st_btn
             bg_color: '0x333333'
             bg_grad_color: '0x333333'
