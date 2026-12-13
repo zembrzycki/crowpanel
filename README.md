@@ -30,7 +30,8 @@ The panel also plays Home Assistant notifications with a chime and an on-screen 
 | `zrated-p4-audio-v2.yaml` | Audio for board version V2.0 (ES8311 and NS4263B). Not verified on hardware. |
 | `zrated-office-7.yaml` | Older single-file copy of the shared UI. It has no hardware, audio or Wi-Fi sections and is not needed with the packages above. |
 | `docs/screens.png` | The layout preview above |
-| `enclosure/7in/` | 3D-printed case and stand for this panel: STLs, parametric CadQuery source, print notes and renders |
+| `enclosure/7in/` | 3D-printed case and stand for the 7" panel: STLs, parametric CadQuery source (editable, no SCAD), print notes and renders |
+| `enclosure/10in/` | Earlier case and stand for the 10.1" panel, same layout |
 
 ## Hardware
 

@@ -50,7 +50,7 @@ The insert bores are 4.0 mm. This is not checked against real inserts, so print 
 
 ## Source
 
-`source/z_rated_v3_7in.py` is the parametric source. It is CadQuery (Python), not OpenSCAD. All settings are in the blocks at the top of the file.
+`source/z_rated_v3_7in.py` is the editable parametric source and the only source file for this design. It is CadQuery (Python); there is no OpenSCAD file. All settings are in the blocks at the top of the file.
 
 ```
 pip install cadquery
