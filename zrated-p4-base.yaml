@@ -20,6 +20,9 @@ substitutions:
   tz: America/New_York
   logo_file: custom/logo.bmp
   blank_art_file: custom/blank_album.bmp
+  # Notification chime: an MP3 played through the speaker. Keep the file short.
+  chime_file: https://raw.githubusercontent.com/zembrzycki/crowpanel/main/sounds/ship-preamble.mp3
+  # Fallback two-beep tone (RTTTL), no longer played by default
   notification_chime: beep:d=8,o=6,b=180:c,p,c
   c_bg: '0x000000'
   c_card: '0x191919'
@@ -1070,9 +1073,10 @@ script:
   - id: play_chime
     mode: restart
     then:
-      - lambda: id(rtttl_player).set_gain(id(n_alert).state / 100.0f);
-      - rtttl.play:
-          rtttl: ${notification_chime}
+      - media_player.speaker.play_on_device_media_file:
+          id: panel_player
+          media_file: chime_sound
+          announcement: true
   - id: show_alert
     mode: restart
     parameters:

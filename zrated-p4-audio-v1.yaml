@@ -64,6 +64,10 @@ media_player:
       speaker: spk_media
       format: FLAC
       num_channels: 1
+    # Notification chime, stored in flash. Downloaded once at build time.
+    files:
+      - id: chime_sound
+        file: ${chime_file}
 
 rtttl:
   id: rtttl_player
